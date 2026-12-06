@@ -37,7 +37,6 @@ import java.util.Calendar;
 
 public class WidgetProvider extends AppWidgetProvider {
 
-    private static final String ACTION_ON_CLICK = "ACTION_ON_CLICK";
 
     @Override
     public void onEnabled(Context context) {
@@ -59,15 +58,16 @@ public class WidgetProvider extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.textview_widget_header_date,
                     Utils.getDateWithoutYear(new LocalDate()));
 
-            Intent clickIntent = new Intent(context, WidgetProvider.class);
-            clickIntent.setAction(ACTION_ON_CLICK);
-
+            // Collection widgets add each row's RECORD_ID through setOnClickFillInIntent, which only
+            // works on a mutable template. The intent is explicit, so mutability is safe.
+            Intent clickIntent = new Intent(context, DetailActivity.class);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                flags |= PendingIntent.FLAG_IMMUTABLE;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                flags |= PendingIntent.FLAG_MUTABLE;
             }
-
-            PendingIntent clickPendingIntent = PendingIntent.getBroadcast(context, 0, clickIntent, flags);
+            PendingIntent clickPendingIntent = TaskStackBuilder.create(context)
+                    .addNextIntentWithParentStack(clickIntent)
+                    .getPendingIntent(0, flags);
             remoteViews.setPendingIntentTemplate(R.id.listview_widget, clickPendingIntent);
 
             appWidgetManager.updateAppWidget(i, remoteViews);
@@ -75,18 +75,6 @@ public class WidgetProvider extends AppWidgetProvider {
         }
     }
 
-    // Opens DetailActivity
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        if (intent.getAction() != null && intent.getAction().equals(ACTION_ON_CLICK)) {
-            long recordId = intent.getLongExtra(Constants.RECORD_ID, 0);
-            Intent resultIntent = new Intent(context, DetailActivity.class);
-            resultIntent.putExtra(Constants.RECORD_ID, recordId);
-            resultIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            TaskStackBuilder.create(context).addNextIntentWithParentStack(resultIntent).startActivities();
-        }
-    }
 
     @Override
     public void onDeleted(Context context, int[] appWidgetIds) {

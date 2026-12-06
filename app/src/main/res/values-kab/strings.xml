@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Senned dagi akken ad ketreḍ inermisen seg yibenk-ik (imṣada akked ISO 8601)</string>
     <string name="export_records">Sifeḍ ikalasen (Beta)</string>
     <string name="export_records_summary">Rnu afaylu XML s uḥraz</string>
-    <string name="ext_storage_error">Asekles azɣaray ulac-it</string>
     <string name="exporting_records">Asifeḍ n yikalasen…</string>
-    <string name="backup_finished">Aḥraz yemmed, afaylu XML di \u0020</string>
     <string name="recover_records">Err-d ikalasen (Beta)</string>
     <string name="recover_records_summary">Fren afaylu XML s uḥraz</string>
     <string name="recover_records_error">Ur izmir ara ad iseklem tigawt, ma ulac aɣilif sbedd amsefrak n yifuyla</string>

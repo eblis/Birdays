@@ -19,7 +19,6 @@ package com.eblis.whenwasit.adapters;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.net.Uri;
 import android.preference.PreferenceManager;
@@ -41,6 +40,7 @@ import com.eblis.whenwasit.models.DisplayedAge;
 import com.eblis.whenwasit.models.Person;
 import com.eblis.whenwasit.utils.CommunicationHelper;
 import com.eblis.whenwasit.utils.Constants;
+import com.eblis.whenwasit.utils.ContactPhotoLoader;
 import com.eblis.whenwasit.utils.Utils;
 
 import java.util.ArrayList;
@@ -101,14 +101,7 @@ public class MonthFragmentAdapter extends RecyclerView.Adapter<MonthFragmentAdap
             changeCardViewBackgroundColor(person, holder.cardView, holder.tvDaysLeft);
         }
 
-        final Bitmap picture = Utils.getContactPicture(context, person);
-        if (picture != null) {
-            holder.ivProfile.setVisibility(View.VISIBLE);
-            holder.ivProfile.setImageBitmap(picture);
-        }
-        else {
-            holder.ivProfile.setVisibility(View.GONE);
-        }
+        ContactPhotoLoader.load(holder.ivProfile, person);
 
         holder.relativeLayout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -182,9 +175,10 @@ public class MonthFragmentAdapter extends RecyclerView.Adapter<MonthFragmentAdap
         for (int i = 0; i < getItemCount(); i++) {
             Person person = getPerson(i);
 
-            if (person.getId() == recordId) {
+            if (person.getId() != null && person.getId() == recordId) {
                 persons.remove(i);
                 notifyItemRemoved(i);
+                return;
             }
         }
     }

@@ -18,6 +18,7 @@ package com.eblis.whenwasit.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.ArrayAdapter;
@@ -71,11 +72,14 @@ public class EditActivity extends AppCompatActivity implements
         final Intent intent = getIntent();
         final long recordId = intent.getLongExtra(Constants.RECORD_ID, 0);
 
-        dbHelper = new DbHelper(this);
+        dbHelper = DbHelper.getInstance(this);
         person = dbHelper.query().getPerson(recordId);
-        if (person != null && person.getDate() != null) {
-            calendar = person.getDate().toDateTimeAtCurrentTime().toCalendar(Locale.getDefault());
+        if (person == null || person.getDate() == null) {
+            Toast.makeText(this, R.string.record_not_found, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
+        calendar = person.getDate().toDateTimeAtCurrentTime().toCalendar(Locale.getDefault());
         final ArrayAdapter adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, dbHelper.getContactCategories());
         binding.edittextEditContactCategory.setAdapter(adapter);
 
@@ -123,6 +127,7 @@ public class EditActivity extends AppCompatActivity implements
                 setResult(RESULT_OK, new Intent());
                 finish();
                 this.overridePendingTransition(R.anim.activity_primary_in, R.anim.activity_secondary_out);
+                return true;
             default:
                 return super.onOptionsItemSelected(item);
         }

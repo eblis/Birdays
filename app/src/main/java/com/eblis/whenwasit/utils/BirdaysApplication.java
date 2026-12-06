@@ -16,26 +16,57 @@
 
 package com.eblis.whenwasit.utils;
 
+import android.app.Activity;
 import android.app.Application;
+import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/**
+ * Registered in the manifest. Tracks whether any of the app's activities is in the foreground.
+ */
 public class BirdaysApplication extends Application {
 
-    private static boolean activityVisible;
+    private static int resumedActivities;
 
     public static boolean isActivityVisible() {
-        return activityVisible;
-    }
-
-    public static void activityResumed() {
-        activityVisible = true;
-    }
-
-    public static void activityPaused() {
-        activityVisible = false;
+        return resumedActivities > 0;
     }
 
     @Override
     public void onCreate() {
         super.onCreate();
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityResumed(@NonNull Activity activity) {
+                resumedActivities++;
+            }
+
+            @Override
+            public void onActivityPaused(@NonNull Activity activity) {
+                resumedActivities = Math.max(0, resumedActivities - 1);
+            }
+
+            @Override
+            public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
+            }
+
+            @Override
+            public void onActivityStarted(@NonNull Activity activity) {
+            }
+
+            @Override
+            public void onActivityStopped(@NonNull Activity activity) {
+            }
+
+            @Override
+            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {
+            }
+
+            @Override
+            public void onActivityDestroyed(@NonNull Activity activity) {
+            }
+        });
     }
 }

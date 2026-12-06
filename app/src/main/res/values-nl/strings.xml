@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Tik hier om contacten van uw apparaat te importeren (ondersteunt ISO 8601)</string>
     <string name="export_records">Records exporteren (Beta)</string>
     <string name="export_records_summary">Maak het XML-bestand met de back-up</string>
-    <string name="ext_storage_error">Externe opslag is niet beschikbaar</string>
     <string name="exporting_records">Records exporteren…</string>
-    <string name="backup_finished">Back-up voltooid, XML-bestand opgeslagen onder\u0020</string>
     <string name="recover_records">Records herstellen (Beta)</string>
     <string name="recover_records_summary">Kies het XML-bestand met back-up</string>
     <string name="recover_records_error">Actie niet toegestaan, installeer de bestandsbeheerder</string>

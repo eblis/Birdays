@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Érintse meg ide a névjegyek importálásá a készülékről (támogatja az ISO 8601-et)</string>
     <string name="export_records">Rekordok exportálása (Béta)</string>
     <string name="export_records_summary">Hozzon létre biztonsági másolatot tartalmazó XML fájlt</string>
-    <string name="ext_storage_error">Külső tárhely nem áll rendelkezésre</string>
     <string name="exporting_records">Rekordok exportálása…</string>
-    <string name="backup_finished">Biztonsági mentés kész, XML fájl a\u0020</string>
     <string name="recover_records">Rekordok helyreállítása (Béta)</string>
     <string name="recover_records_summary">Válassza ki a biztonsági mentést tartalmazó XML-fájlt</string>
     <string name="recover_records_error">Nem sikerült végrehajtani a műveletet, telepítse a fájlkezelőt</string>

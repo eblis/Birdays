@@ -22,6 +22,7 @@ import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
 
 import java.util.Date;
+import java.util.Objects;
 
 public class Person implements Item, Comparable<Person> {
     public static final int DEFAULT_YEAR = 2000;
@@ -192,18 +193,37 @@ public class Person implements Item, Comparable<Person> {
         return false;
     }
 
+    /**
+     * Two records are the same anniversary if name, label (both case-insensitive) and date match.
+     */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+        if (this == obj) {
+            return true;
         }
-        if (!Person.class.isAssignableFrom(obj.getClass())) {
+        if (!(obj instanceof Person)) {
             return false;
         }
         Person that = (Person) obj;
-        return this.getName().equalsIgnoreCase(that.getName()) &&
-                this.getAnniversaryLabel().equalsIgnoreCase(that.getAnniversaryLabel()) &&
-                this.getDate().equals(that.getDate());
+        return equalsIgnoreCase(this.name, that.name) &&
+                equalsIgnoreCase(this.anniversaryLabel, that.anniversaryLabel) &&
+                Objects.equals(this.date, that.date);
+    }
+
+    /**
+     * Must agree with {@link #equals(Object)}. String lengths are used instead of the strings
+     * because equalsIgnoreCase only matches strings of the same length, while lower/upper-casing
+     * can change some strings' hash differently.
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(date,
+                name == null ? -1 : name.length(),
+                anniversaryLabel == null ? -1 : anniversaryLabel.length());
+    }
+
+    private static boolean equalsIgnoreCase(String a, String b) {
+        return a == null ? b == null : a.equalsIgnoreCase(b);
     }
 
     @Override

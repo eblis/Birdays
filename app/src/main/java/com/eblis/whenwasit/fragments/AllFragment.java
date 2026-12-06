@@ -79,13 +79,6 @@ public class AllFragment extends Fragment {
         return view;
     }
 
-    public void addPerson(Person person, boolean saveToDb) {
-        if (saveToDb) {
-            activity.dbHelper.addRecord(person);
-            refreshAllPersonsFromDb();
-        }
-    }
-
     private void showPersons(List<Person> persons) {
         //final List<Item> fullList = addSeparatorsToPersons(persons);
         Collections.sort(persons);
@@ -164,6 +157,6 @@ public class AllFragment extends Fragment {
     }
 
     public interface DeletingPersonListener {
-        void onPersonDeleted(long timeStamp);
+        void onPersonDeleted(long recordId);
     }
 }

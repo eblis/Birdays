@@ -119,12 +119,15 @@ public class PagerAdapter extends FragmentPagerAdapter {
         }
     }
 
+    /**
+     * Shows a person that was already saved to the database (so it has a record id).
+     */
     public void addPerson(Person person) {
         if (monthFragment != null) {
             monthFragment.addPerson(person);
         }
         if (allFragment != null) {
-            allFragment.addPerson(person, true);
+            allFragment.refreshAllPersonsFromDb();
         }
     }
 

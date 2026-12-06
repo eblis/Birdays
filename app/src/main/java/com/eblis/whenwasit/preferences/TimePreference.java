@@ -25,15 +25,17 @@ import android.view.View;
 import android.widget.TimePicker;
 
 import com.eblis.whenwasit.R;
-import com.eblis.whenwasit.utils.Utils;
+import com.eblis.whenwasit.utils.NotificationTime;
 
 import java.util.Calendar;
-import java.util.Date;
+import java.util.TimeZone;
 
-@SuppressWarnings("ALL")
+/**
+ * Picks the notification time of day. The value is persisted as minutes after midnight (see {@link NotificationTime}).
+ */
 public class TimePreference extends DialogPreference {
 
-    private Calendar calendar;
+    private int minutes = NotificationTime.DEFAULT_MINUTES;
     private TimePicker picker = null;
 
     public TimePreference(Context context) {
@@ -46,10 +48,8 @@ public class TimePreference extends DialogPreference {
 
     public TimePreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
-
         setPositiveButtonText(R.string.ok_button);
         setNegativeButtonText(R.string.cancel_button);
-        calendar = Calendar.getInstance();
     }
 
     @Override
@@ -62,21 +62,19 @@ public class TimePreference extends DialogPreference {
     @Override
     protected void onBindDialogView(View v) {
         super.onBindDialogView(v);
-        picker.setCurrentHour(calendar.get(Calendar.HOUR_OF_DAY));
-        picker.setCurrentMinute(calendar.get(Calendar.MINUTE));
+        picker.setHour(NotificationTime.hour(minutes));
+        picker.setMinute(NotificationTime.minute(minutes));
     }
 
     @Override
     protected void onDialogClosed(boolean positiveResult) {
         super.onDialogClosed(positiveResult);
-
         if (positiveResult) {
-            calendar.set(Calendar.HOUR_OF_DAY, picker.getCurrentHour());
-            calendar.set(Calendar.MINUTE, picker.getCurrentMinute());
-
-            setSummary(getSummary());
-            if (callChangeListener(calendar.getTimeInMillis())) {
-                persistLong(calendar.getTimeInMillis());
+            final long newValue = picker.getHour() * 60L + picker.getMinute();
+            if (callChangeListener(newValue)) {
+                minutes = (int) newValue;
+                persistLong(newValue);
+                setSummary(getSummary());
                 notifyChanged();
             }
         }
@@ -89,28 +87,27 @@ public class TimePreference extends DialogPreference {
 
     @Override
     protected void onSetInitialValue(boolean restoreValue, Object defaultValue) {
-
-        if (restoreValue) {
-            if (defaultValue == null) {
-                calendar.setTimeInMillis(getPersistedLong(System.currentTimeMillis()));
-            } else {
-                calendar.setTimeInMillis(Long.parseLong(getPersistedString((String) defaultValue)) - Utils.getTimeOffset());
-            }
+        if (restoreValue && getSharedPreferences() != null) {
+            minutes = NotificationTime.get(getSharedPreferences());
         } else {
-            if (defaultValue == null) {
-                calendar.setTimeInMillis(System.currentTimeMillis());
-            } else {
-                calendar.setTimeInMillis(Long.parseLong((String) defaultValue) - Utils.getTimeOffset());
+            minutes = NotificationTime.DEFAULT_MINUTES;
+            if (defaultValue != null) {
+                try {
+                    minutes = NotificationTime.fromStoredValue(Long.parseLong((String) defaultValue), TimeZone.getDefault());
+                } catch (NumberFormatException ignored) {
+                    // keep the built-in default
+                }
             }
+            persistLong(minutes);
         }
         setSummary(getSummary());
     }
 
     @Override
     public CharSequence getSummary() {
-        if (calendar == null) {
-            return null;
-        }
-        return DateFormat.getTimeFormat(getContext()).format(new Date(calendar.getTimeInMillis()));
+        final Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, NotificationTime.hour(minutes));
+        calendar.set(Calendar.MINUTE, NotificationTime.minute(minutes));
+        return DateFormat.getTimeFormat(getContext()).format(calendar.getTime());
     }
 }

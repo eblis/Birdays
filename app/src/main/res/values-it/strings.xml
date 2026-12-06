@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Tocca qui per importare i contatti dal suo dispositivo (supporta ISO 8601)</string>
     <string name="export_records">Esportare i record (Beta)</string>
     <string name="export_records_summary">Creare il file XML con backup</string>
-    <string name="ext_storage_error">Archiviazione esterna non è disponibile</string>
     <string name="exporting_records">Esportazione di record…</string>
-    <string name="backup_finished">Backup completato, il file XML in\u0020</string>
     <string name="recover_records">Recuperare i record (Beta)</string>
     <string name="recover_records_summary">Scegliere il file XML con backup</string>
     <string name="recover_records_error">Azione non consentita, si prega di installare il gestore di file</string>

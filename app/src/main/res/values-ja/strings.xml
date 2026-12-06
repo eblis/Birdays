@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">デバイスから連絡先をインポートするにはここをクリック（ISO 8601をサポート）</string>
     <string name="export_records">レコードのエクスポート（ベータ版）</string>
     <string name="export_records_summary">バックアップを使用してXMLファイルを作成する</string>
-    <string name="ext_storage_error">外部ストレージは利用できません</string>
     <string name="exporting_records">レコードのエクスポート中…</string>
-    <string name="backup_finished">バックアップが完了しました。のXMLファイル\u0020</string>
     <string name="recover_records">レコードの回復（ベータ版）</string>
     <string name="recover_records_summary">バックアップを含むXMLファイルを選択する</string>
     <string name="recover_records_error">アクションを実行できません。ファイルマネージャをインストールしてください。</string>

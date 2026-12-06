@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Hier tippen um Kontakte von Ihrem Gerät zu importieren (unterstützt ISO 8601)</string>
     <string name="export_records">Einträge exportieren (Beta)</string>
     <string name="export_records_summary">Mit Backup XML-File erstellen</string>
-    <string name="ext_storage_error">Externer Speicher nicht verfügbar</string>
     <string name="exporting_records">Einträge werden exportiert…</string>
-    <string name="backup_finished">Backup abgeschlossen, XML-File abgelegt unter\u0020</string>
     <string name="recover_records">Einträge wiederherstellen (Beta)</string>
     <string name="recover_records_summary">XML Backup-File auswählen</string>
     <string name="recover_records_error">Aktion kann nicht ausgeführt werden, bitte File-Manager installieren</string>

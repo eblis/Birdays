@@ -27,8 +27,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.eblis.whenwasit.R;
-import com.eblis.whenwasit.activities.MainActivity;
 import com.eblis.whenwasit.adapters.FamousFragmentAdapter;
+import com.eblis.whenwasit.models.FamousPeople;
 import com.eblis.whenwasit.models.Person;
 
 import org.joda.time.LocalDate;
@@ -37,7 +37,6 @@ import java.util.List;
 
 public class FamousFragment extends Fragment {
 
-    private MainActivity activity;
     private FamousFragmentAdapter adapter;
 
     @Override
@@ -45,8 +44,7 @@ public class FamousFragment extends Fragment {
         super.onActivityCreated(savedInstanceState);
 
         if (getActivity() != null) {
-            activity = (MainActivity) getActivity();
-            addFamousPersonsFromDb();
+            addFamousPersons();
         }
     }
 
@@ -67,10 +65,9 @@ public class FamousFragment extends Fragment {
         setHasOptionsMenu(true);
     }
 
-    private void addFamousPersonsFromDb() {
+    private void addFamousPersons() {
         adapter.removeAllPersons();
-        List<Person> famous = activity.dbHelper.query()
-                .getFamousBornThisDay(new LocalDate());
+        List<Person> famous = FamousPeople.getBornOn(requireContext(), new LocalDate());
 
         for (int i = 0; i < famous.size(); i++) {
             adapter.addPerson(famous.get(i));

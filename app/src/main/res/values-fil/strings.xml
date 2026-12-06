@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">I-tap dito para mag-import ng mga kontak galing sa iyong device (supports ISO 8601)</string>
     <string name="export_records">I-export ang mga tala (Beta)</string>
     <string name="export_records_summary">Gumawa ng XML file na may backup</string>
-    <string name="ext_storage_error">Ang external na storage ay hindi availabol</string>
     <string name="exporting_records">Ini-eksport ang mga tala…</string>
-    <string name="backup_finished">Tapos na ang pag backup, ang XML file sa\u0020</string>
     <string name="recover_records">I-recover ang mga tala (Beta)</string>
     <string name="recover_records_summary">Pumili ng XML file na may backup</string>
     <string name="recover_records_error">Hindi maisagawa ang aksyon, pakiusap i-install ang file manager</string>

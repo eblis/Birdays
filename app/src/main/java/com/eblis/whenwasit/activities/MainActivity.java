@@ -49,7 +49,6 @@ import com.eblis.whenwasit.databinding.ActivityMainBinding;
 import com.eblis.whenwasit.dialogs.NewPersonDialogFragment;
 import com.eblis.whenwasit.fragments.AllFragment;
 import com.eblis.whenwasit.models.Person;
-import com.eblis.whenwasit.utils.BirdaysApplication;
 import com.eblis.whenwasit.utils.Constants;
 import com.eblis.whenwasit.utils.ContactsHelper;
 import com.eblis.whenwasit.utils.PermissionManager;
@@ -125,7 +124,7 @@ public class MainActivity extends AppCompatActivity implements
 
         Utils.setupDayNightTheme(preferences);
 
-        dbHelper = new DbHelper(this);
+        dbHelper = DbHelper.getInstance(this);
         pagerAdapter = new PagerAdapter(getSupportFragmentManager(), this);
 
         setSupportActionBar(binding.toolbarMain);
@@ -196,7 +195,6 @@ public class MainActivity extends AppCompatActivity implements
     @Override
     protected void onResume() {
         super.onResume();
-        BirdaysApplication.activityResumed();
     }
 
     @Override
@@ -209,7 +207,6 @@ public class MainActivity extends AppCompatActivity implements
     @Override
     protected void onPause() {
         super.onPause();
-        BirdaysApplication.activityPaused();
     }
 
     @Override
@@ -232,6 +229,7 @@ public class MainActivity extends AppCompatActivity implements
 
     @Override
     public void onPersonAdded(Person person) {
+        dbHelper.addRecord(person);
         pagerAdapter.addPerson(person);
         Utils.notifyWidget(this);
         Snackbar.make(findViewById(R.id.container_main), R.string.record_added, Snackbar.LENGTH_SHORT).show();

@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Cliquez ici pour importer les contacts depuis votre appareil</string>
     <string name="export_records">Exporter vos enregistrements (Beta)</string>
     <string name="export_records_summary">Création du fichier XML de sauvegarde</string>
-    <string name="ext_storage_error">Le stockage externe n\'est pas disponible</string>
     <string name="exporting_records">Exportation de vos enregistrements…</string>
-    <string name="backup_finished">Sauvegarde terminée, le fichier XML se trouve dans \u0020</string>
     <string name="recover_records">Récupérer des enregistrements (Beta)</string>
     <string name="recover_records_summary">Choisissez le fichier XML de sauvegarde</string>
     <string name="recover_records_error">Impossible d\’effectuer l\’action, veuillez autoriser l\'accès au gestionnaire de fichiers.</string>

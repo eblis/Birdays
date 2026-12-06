@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Pulsa aquí para importar los contactos de tu dispositivo (supports ISO 8601)</string>
     <string name="export_records">Exportar de registros (Beta)</string>
     <string name="export_records_summary">Crear el archivo XML con la copia de seguridad</string>
-    <string name="ext_storage_error">El almacenamiento externo no está disponible</string>
     <string name="exporting_records">Exportando registros…</string>
-    <string name="backup_finished">Copia de seguridad archivo XML terminado, en\u0020</string>
     <string name="recover_records">Recuperar registros (Beta)</string>
     <string name="recover_records_summary">Seleccione el archivo XML con la copia de seguridad</string>
     <string name="recover_records_error">Incapaz de realizar la acción, por favor, instale el administrador de archivos</string>

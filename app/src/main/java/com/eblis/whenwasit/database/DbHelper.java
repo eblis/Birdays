@@ -39,7 +39,7 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String SEARCH_QUERY = COLUMN_NAME + " LIKE ? OR " + COLUMN_CATEGORY + " LIKE ?";
 
     static final String DB_PERSONS = "persons";
-    static final String DB_FAMOUS = "famous";
+    private static final String DB_FAMOUS = "famous"; // dropped in version 6
     static final String COLUMN_DATE = "date";
     static final String COLUMN_IS_YEAR_KNOWN = "is_year_known";
     static final String COLUMN_PHONE_NUMBER = "phone";
@@ -47,12 +47,11 @@ public class DbHelper extends SQLiteOpenHelper {
     static final String COLUMN_ANNIVERSARY_LABEL = "label";
     static final String COLUMN_EMAIL = "email";
     static final String COLUMN_TIME_STAMP = "time_stamp";
-    static final String SELECTION_TIME_STAMP = COLUMN_TIME_STAMP + " = ?";
     static final String SELECTION_RECORD_ID = BaseColumns._ID + " = ?";
 
 
     private static final String DB_NAME = "my_db";
-    private static final int DATABASE_VERSION = 5;
+    private static final int DATABASE_VERSION = 6;
     private static final String DB_PERSONS_CREATE = "CREATE TABLE " + DB_PERSONS + " ("
             + BaseColumns._ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
             + COLUMN_CONTACT_ID + " INTEGER, "
@@ -67,16 +66,23 @@ public class DbHelper extends SQLiteOpenHelper {
             + COLUMN_TIME_STAMP + " INTEGER"
             + ");";
 
-    private static final String DB_FAMOUS_CREATE = "CREATE TABLE " + DB_FAMOUS + " ("
-            + BaseColumns._ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
-            + COLUMN_NAME + " TEXT, "
-            + COLUMN_DATE + " INTEGER"
-            + ");";
+    private static DbHelper instance;
 
-    private DbQueryManager dbQueryManager;
-    private Context context;
+    private final DbQueryManager dbQueryManager;
+    private final Context context;
 
-    public DbHelper(Context context) {
+    /**
+     * Returns the single, app-wide helper. Sharing one connection avoids "database is locked"
+     * errors when the UI, widget and background alarm write at the same time.
+     */
+    public static synchronized DbHelper getInstance(Context context) {
+        if (instance == null) {
+            instance = new DbHelper(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    private DbHelper(Context context) {
         super(context, DB_NAME, null, DATABASE_VERSION);
         this.context = context;
         dbQueryManager = new DbQueryManager(getWritableDatabase());
@@ -85,24 +91,11 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(DB_PERSONS_CREATE);
-        db.execSQL(DB_FAMOUS_CREATE);
-        DbFamous.createFamousDb(context, db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        if (oldVersion == 1 && newVersion == 2) {
-            db.beginTransaction();
-            try {
-                db.execSQL("DROP TABLE IF EXISTS " + DB_FAMOUS);
-                db.execSQL(DB_FAMOUS_CREATE);
-                DbFamous.createFamousDb(context, db);
-                db.setTransactionSuccessful();
-            } finally {
-                db.endTransaction();
-            }
-        }
-        if (oldVersion == 2 && newVersion == 3) {
+        if (oldVersion < 3) {
             db.beginTransaction();
             try {
                 db.execSQL("ALTER TABLE " + DB_PERSONS +  " ADD COLUMN " + COLUMN_ANNIVERSARY_TYPE + " TEXT DEFAULT '" + AnniversaryType.BIRTHDAY.name() + "'");
@@ -113,7 +106,7 @@ public class DbHelper extends SQLiteOpenHelper {
                 db.endTransaction();
             }
         }
-        if (oldVersion == 3 && newVersion == 4) {
+        if (oldVersion < 4) {
             db.beginTransaction();
             try {
                 db.execSQL("ALTER TABLE " + DB_PERSONS +  " ADD COLUMN " + COLUMN_CONTACT_ID + " INTEGER DEFAULT 0");
@@ -124,7 +117,7 @@ public class DbHelper extends SQLiteOpenHelper {
             }
         }
 
-        if (oldVersion == 4 && newVersion == DATABASE_VERSION) {
+        if (oldVersion < 5) {
             db.beginTransaction();
             try {
                 db.execSQL("ALTER TABLE " + DB_PERSONS + " ADD COLUMN " + COLUMN_CATEGORY + " TEXT DEFAULT 'Friends'");
@@ -133,6 +126,11 @@ public class DbHelper extends SQLiteOpenHelper {
             finally {
                 db.endTransaction();
             }
+        }
+
+        if (oldVersion < 6) {
+            // famous people are now read from res/xml/famous.xml
+            db.execSQL("DROP TABLE IF EXISTS " + DB_FAMOUS);
         }
     }
 
@@ -161,20 +159,29 @@ public class DbHelper extends SQLiteOpenHelper {
         return query().getContactCategories();
     }
 
+    /**
+     * Inserts the person and stores the new row id on it.
+     */
     public void addRecord(Person person) {
         if (person != null && person.getDate() != null) {
-            getWritableDatabase().insert(DB_PERSONS, null, getValues(person, true));
+            final long id = getWritableDatabase().insert(DB_PERSONS, null, getValues(person, true));
+            if (id != -1) {
+                person.setId(id);
+            }
         }
     }
 
+    /**
+     * Updates the row with the person's record id. Persons without an id (not loaded from the database) are ignored.
+     */
     public void updateRecord(Person person) {
-        if (person != null && person.getDate() != null) {
-            int updated = getWritableDatabase().update(DB_PERSONS, getValues(person, false), SELECTION_TIME_STAMP,
-                    new String[]{String.valueOf(person.getTimeStamp())});
+        if (person != null && person.getId() != null && person.getDate() != null) {
+            getWritableDatabase().update(DB_PERSONS, getValues(person, false), SELECTION_RECORD_ID,
+                    new String[]{Long.toString(person.getId())});
         }
     }
 
-    public void removeRecord(long timeStamp) {
-        getWritableDatabase().delete(DB_PERSONS, SELECTION_TIME_STAMP, new String[]{Long.toString(timeStamp)});
+    public void removeRecord(long recordId) {
+        getWritableDatabase().delete(DB_PERSONS, SELECTION_RECORD_ID, new String[]{Long.toString(recordId)});
     }
 }

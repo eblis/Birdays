@@ -54,7 +54,6 @@ import com.eblis.whenwasit.utils.DatePickerManager;
 import com.eblis.whenwasit.utils.PermissionManager;
 import com.eblis.whenwasit.utils.Utils;
 
-import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
 
 import java.util.Calendar;
@@ -147,8 +146,9 @@ public class NewPersonDialogFragment extends DialogFragment implements
                 }
 
                 if (!Utils.isEmptyDate(etDate)) {
-                    person.setDate(new LocalDate(calendar, DateTimeZone.UTC));
-                    person.setTimeStamp(calendar.getTimeInMillis());
+                    // the calendar is in local time, so read the picked day in the same zone
+                    person.setDate(new LocalDate(calendar));
+                    person.setTimeStamp(System.currentTimeMillis());
                 }
 
                 if (checkBox != null) person.setYearUnknown(checkBox.isChecked());
@@ -164,7 +164,7 @@ public class NewPersonDialogFragment extends DialogFragment implements
                 } else {
                     person.setEmail("");
                 }
-                person.setAnniversaryLabel(builder.getContext().getResources().getString(R.string.birthdays));
+                person.setAnniversaryLabel(builder.getContext().getResources().getString(R.string.birthday));
                 person.setAnniversaryType(AnniversaryType.BIRTHDAY);
 
                 addingPersonListener.onPersonAdded(person);

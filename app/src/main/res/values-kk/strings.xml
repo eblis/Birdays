@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Нажмите, чтобы импортировать контакты из адресной книги (поддерживается ISO 8601)</string>
     <string name="export_records">Экспортировать записи (Beta)</string>
     <string name="export_records_summary">Создать XML-файл с резервной копией</string>
-    <string name="ext_storage_error">Внешнее хранилище недоступно</string>
     <string name="exporting_records">Экспортирование…</string>
-    <string name="backup_finished">Резервное копирование завершено, XML-файл находится в\u0020</string>
     <string name="recover_records">Восстановить записи (Beta)</string>
     <string name="recover_records_summary">Выберите XML-файл с резервной копией</string>
     <string name="recover_records_error">Невозможно выполнить действие, пожалуйста, установите диспетчер файлов</string>

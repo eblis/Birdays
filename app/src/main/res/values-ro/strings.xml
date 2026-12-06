@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Apăsați aici pentru a importa contactele de pe aparatul dumneavoastră (suportă ISO 8601)</string>
     <string name="export_records">Exportați înregistrările (Beta)</string>
     <string name="export_records_summary">Creați docmentul XML cu o copie de rezervă</string>
-    <string name="ext_storage_error">Stocarea externă nu este disponibilă</string>
     <string name="exporting_records">Se exportă înregistrări…</string>
-    <string name="backup_finished">S-a efectuat copia de rezervă, documentul XML in\u0020</string>
     <string name="recover_records">Recuperați înregistrările (Beta)</string>
     <string name="recover_records_summary">Alegeți documentul XML cu o copie de rezervă</string>
     <string name="recover_records_error">Nu se poate efectua acțiunea, vă rugăm instalați managerul de fișiere</string>

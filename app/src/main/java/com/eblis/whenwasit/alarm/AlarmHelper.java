@@ -26,6 +26,7 @@ import android.preference.PreferenceManager;
 import android.util.Log;
 
 import com.eblis.whenwasit.utils.Constants;
+import com.eblis.whenwasit.utils.NotificationTime;
 import com.eblis.whenwasit.utils.Utils;
 
 import java.text.SimpleDateFormat;
@@ -36,7 +37,6 @@ public class AlarmHelper {
     final private static String TAG = "WhenWasIt::AlrmHelper";
 
     final private static int BIRTHDAY_CHECKER_REQUEST_CODE = 9991;
-    final private long defaultNotificationTime = 645703200000L - Utils.getTimeOffset();
     final private Context context;
     final private AlarmManager alarmManager;
     final private SharedPreferences preferences;
@@ -112,12 +112,9 @@ public class AlarmHelper {
      */
     private long setupAlarmTime() {
         final long now = Calendar.getInstance().getTimeInMillis();
-        final long notificationTime = preferences.getLong(Constants.NOTIFICATION_TIME_KEY, defaultNotificationTime);
-        final Calendar notificationTimeCalendar = Calendar.getInstance();
-        notificationTimeCalendar.setTimeInMillis(notificationTime);
-
-        final int hour = notificationTimeCalendar.get(Calendar.HOUR_OF_DAY);
-        final int minutes = notificationTimeCalendar.get(Calendar.MINUTE);
+        final int notificationTime = NotificationTime.get(preferences);
+        final int hour = NotificationTime.hour(notificationTime);
+        final int minutes = NotificationTime.minute(notificationTime);
 
         final Calendar calendar = Calendar.getInstance();
         calendar.set(Calendar.HOUR_OF_DAY, hour);

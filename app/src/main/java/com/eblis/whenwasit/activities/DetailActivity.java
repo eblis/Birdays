@@ -18,6 +18,7 @@ package com.eblis.whenwasit.activities;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.ActivityNotFoundException;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -51,6 +52,7 @@ import com.eblis.whenwasit.database.DbHelper;
 import com.eblis.whenwasit.databinding.ActivityDetailBinding;
 import com.eblis.whenwasit.models.AnniversaryType;
 import com.eblis.whenwasit.models.DisplayedAge;
+import com.eblis.whenwasit.models.FamousPeople;
 import com.eblis.whenwasit.models.Person;
 import com.eblis.whenwasit.utils.CommunicationHelper;
 import com.eblis.whenwasit.utils.Constants;
@@ -112,17 +114,21 @@ public class DetailActivity extends AppCompatActivity {
             });
         }
 
-        dbHelper = new DbHelper(this);
+        dbHelper = DbHelper.getInstance(this);
 
         Utils.setupDayNightTheme(preferences);
 
         Intent intent = getIntent();
         recordId = intent.getLongExtra(Constants.RECORD_ID, 0);
         person = dbHelper.query().getPerson(recordId);
-
-        if (person != null) {
-            binding.toolbarDetail.setTitle(person.getName());
+        if (person == null) {
+            // e.g. a notification or widget row for a person that was deleted meanwhile
+            Toast.makeText(this, R.string.record_not_found, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
+
+        binding.toolbarDetail.setTitle(person.getName());
         setSupportActionBar(binding.toolbarDetail);
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(true);
@@ -194,19 +200,24 @@ public class DetailActivity extends AppCompatActivity {
             setSeasonImage();
         }
 
-        binding.imageviewDetailPicture.getRoot().setClickable(true);
-
-        View.OnClickListener openDetails = new View.OnClickListener() {
+        // Only persons imported from Contacts have a contact to open
+        final boolean hasContact = person.getContactId() != null && person.getContactId() > 0;
+        View.OnClickListener openDetails = hasContact ? new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(Intent.ACTION_VIEW);
                 Uri uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_URI,
                         String.valueOf(person.getContactId()));
                 intent.setData(uri);
-                activity.startActivity(intent);
+                try {
+                    activity.startActivity(intent);
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(activity, R.string.open_contacts_error, Toast.LENGTH_SHORT).show();
+                }
             }
-        };
+        } : null;
         binding.imageviewDetailPicture.getRoot().setOnClickListener(openDetails);
+        binding.imageviewDetailPicture.getRoot().setClickable(hasContact);
 
         binding.textviewDetailLeft.setText(Utils.daysLeftPretty(this, person));
         binding.textviewDetailLabel.setText(person.getAnniversaryLabel());
@@ -272,7 +283,7 @@ public class DetailActivity extends AppCompatActivity {
         FamousFragmentAdapter adapter = new FamousFragmentAdapter();
         binding.recyclerviewDetail.setAdapter(adapter);
 
-        List<Person> famousPersons = dbHelper.query().getFamousBornThisDay(person.getDate());
+        List<Person> famousPersons = FamousPeople.getBornOn(this, person.getDate());
         for (int i = 0; i < famousPersons.size(); i++) {
             adapter.addPerson(famousPersons.get(i));
         }

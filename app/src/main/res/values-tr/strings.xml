@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">(ISO 8601 destekler), aygıtınızdan kişileri almak için buraya dokunun</string>
     <string name="export_records">Verme kayıtları (Beta)</string>
     <string name="export_records_summary">Yedekleme ile XML dosyasını oluştur</string>
-    <string name="ext_storage_error">Harici depolama mevcut değil</string>
     <string name="exporting_records">Kayıtları dışa aktarılıyor…</string>
-    <string name="backup_finished">Yedek tamamlandı, XML dosyasında the\u0020</string>
     <string name="recover_records">Kayıtları iyileştir (Beta)</string>
     <string name="recover_records_summary">Yedekleme ile XML dosyasını seçin</string>
     <string name="recover_records_error">İşlem yapılamadı, lütfen web tarayıcısı yükleyin</string>

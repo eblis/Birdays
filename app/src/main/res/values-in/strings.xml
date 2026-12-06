@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Ketuk di sini untuk mengimpor kontak dari perangkat Anda (mendukung ISO 8601)</string>
     <string name="export_records">Ekspor catatan (Beta)</string>
     <string name="export_records_summary">Buat berkas XML dengan cadangan</string>
-    <string name="ext_storage_error">Penyimpanan eksternal tidak tersedia</string>
     <string name="exporting_records">Mengekspor catatan…</string>
-    <string name="backup_finished">Membuat cadangan selesai, berkas XML dalam\u0020</string>
     <string name="recover_records">Memulihkan catatan (Beta)</string>
     <string name="recover_records_summary">Pilih berkas XML dengan cadangan</string>
     <string name="recover_records_error">Gagal melakukan tindakan, mohon pasang manajer berkas</string>

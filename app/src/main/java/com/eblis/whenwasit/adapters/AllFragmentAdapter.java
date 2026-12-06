@@ -18,7 +18,6 @@ package com.eblis.whenwasit.adapters;
 
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.GradientDrawable;
 import android.preference.PreferenceManager;
@@ -41,6 +40,7 @@ import com.eblis.whenwasit.models.ItemType;
 import com.eblis.whenwasit.models.Person;
 import com.eblis.whenwasit.models.Separator;
 import com.eblis.whenwasit.utils.Constants;
+import com.eblis.whenwasit.utils.ContactPhotoLoader;
 import com.eblis.whenwasit.utils.Utils;
 
 import org.joda.time.LocalDate;
@@ -177,14 +177,7 @@ public class AllFragmentAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 listViewHolder.tvAge.setText(String.valueOf(age));
             }
 
-            final Bitmap picture = Utils.getContactPicture(context, person);
-            if (picture != null) {
-                listViewHolder.ivProfile.setVisibility(View.VISIBLE);
-                listViewHolder.ivProfile.setImageBitmap(picture);
-            }
-            else {
-                listViewHolder.ivProfile.setVisibility(View.GONE);
-            }
+            ContactPhotoLoader.load(listViewHolder.ivProfile, person);
 
             itemView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override

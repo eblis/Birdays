@@ -144,7 +144,7 @@
     <string name="notifications">Notifications</string>
     <string name="allow_notification">Allow the app to send notifications of upcoming birthdays</string>
     <string name="notifications_time">Notification time</string>
-    <string name="default_time_preference" translatable="false">645703200000</string>
+    <string name="default_time_preference" translatable="false">600</string>
     <string name="additional_notification">Additional notifications</string>
     <string name="never">Never</string>
 
@@ -191,13 +191,15 @@
     <string name="contacts_import_disabled_summary">Automatic import disabled</string>
     <string name="export_records">Export records (Beta)</string>
     <string name="export_records_summary">Create the XML file with backup</string>
-    <string name="ext_storage_error">External storage is not available</string>
     <string name="exporting_records">Exporting records…</string>
-    <string name="backup_finished">Backup finished, XML file in the\u0020</string>
     <string name="recover_records">Recover records (Beta)</string>
     <string name="recover_records_summary">Choose the XML file with backup</string>
     <string name="recover_records_error">Unable to perform action, please install file manager</string>
     <string name="records_recovered">Records recovered</string>
+    <string name="record_not_found">This record no longer exists</string>
+    <string name="backup_saved">Backup saved to %1$s</string>
+    <string name="backup_failed">Backup failed</string>
+    <string name="recover_failed">Could not read the backup file</string>
     <!-- General -->
     <string name="general">General</string>
     <string name="night_mode">Night mode</string>

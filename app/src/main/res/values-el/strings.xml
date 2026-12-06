@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Αγγίξτε εδώ για να εισαγάγετε επαφές από τη συσκευή σας (υποστηρίζει ISO 8601)</string>
     <string name="export_records">Εξαγωγή αρχείων (Beta)</string>
     <string name="export_records_summary">Δημιουργήστε το αρχείο XML με αντίγραφο ασφαλείας</string>
-    <string name="ext_storage_error">Η εξωτερική αποθήκευση δεν είναι διαθέσιμη</string>
     <string name="exporting_records">Εξαγωγή εγγραφών…</string>
-    <string name="backup_finished">Η δημιουργία αντιγράφων ασφαλείας ολοκληρώθηκε, αρχείο XML στο αρχείο\u0020</string>
     <string name="recover_records">Ανάκτηση αρχείων (Beta)</string>
     <string name="recover_records_summary">Επιλέξτε το αρχείο XML με αντίγραφο ασφαλείας</string>
     <string name="recover_records_error">Δεν είναι δυνατή η εκτέλεση ενέργειας, εγκαταστήστε το αρχείο διαχείρισης</string>

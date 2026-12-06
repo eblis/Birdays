@@ -39,7 +39,6 @@ import com.eblis.whenwasit.R;
 import com.eblis.whenwasit.activities.DetailActivity;
 import com.eblis.whenwasit.database.DbHelper;
 import com.eblis.whenwasit.models.Person;
-import com.eblis.whenwasit.utils.BirdaysApplication;
 import com.eblis.whenwasit.utils.Constants;
 import com.eblis.whenwasit.utils.ContactsHelper;
 import com.eblis.whenwasit.utils.PermissionManager;
@@ -53,12 +52,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
 public class AlarmReceiver extends BroadcastReceiver {
     private static final String TAG = "WhenWasIt::AlrmReceiver";
     private static final String CHANNEL_ID = "com.eblis.whenwasit";
+    private static final Executor BACKGROUND = Executors.newSingleThreadExecutor();
 
     private void addNotification(Context context, NotificationManager manager, SharedPreferences preferences, Intent intent, Person person, int daysToBirthday) {
         final String name = person.getName();
@@ -71,12 +73,9 @@ public class AlarmReceiver extends BroadcastReceiver {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
             flags |= PendingIntent.FLAG_IMMUTABLE;
         }
-        Intent mainIntent = getDetailsIntent(context, recordId, intent);
-        pendingIntent = PendingIntent.getActivity(context, (int) recordId, mainIntent, flags);
+        // Always open the person's details, with MainActivity behind it for the back button
         pendingIntent = TaskStackBuilder.create(context)
-//                .addNextIntent(intent)
-                .addNextIntent(getDetailsIntent(context, recordId, intent))
-//                .addNextIntentWithParentStack(getDetailsIntent(context, recordId, intent))
+                .addNextIntentWithParentStack(getDetailsIntent(context, recordId))
                 .getPendingIntent(((int) recordId), flags);
 
         final Bitmap picture = Utils.getContactPicture(context, person);
@@ -125,9 +124,23 @@ public class AlarmReceiver extends BroadcastReceiver {
         preferences.edit().putString(Constants.LAST_ALARM_EXECUTION_DATE, today).apply();
         new AlarmHelper(context).setRecurringAlarm();
 
+        // Contacts import and the database scan can take longer than the main thread allows
+        // a receiver (ANR), so do them in the background and keep the broadcast alive until done.
+        final PendingResult pendingResult = goAsync();
+        final Context appContext = context.getApplicationContext();
+        BACKGROUND.execute(() -> {
+            try {
+                checkBirthdays(appContext, preferences, intent);
+            } finally {
+                pendingResult.finish();
+            }
+        });
+    }
+
+    private void checkBirthdays(Context context, SharedPreferences preferences, Intent intent) {
         try {
             final NotificationManager manager = ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE));
-            final DbHelper dbHelper = new DbHelper(context);
+            final DbHelper dbHelper = DbHelper.getInstance(context);
 
             Log.d(TAG, "About to perform automatic import, if enabled");
             final boolean automaticImport = preferences.getBoolean(Constants.AUTOMATIC_CONTACT_IMPORT_KEY, true);
@@ -178,17 +191,9 @@ public class AlarmReceiver extends BroadcastReceiver {
     /**
      * Creates intent to open DetailActivity on notification click
      */
-    private Intent getDetailsIntent(Context context, long recordId, Intent intent) {
-        Intent detailsIntent = new Intent(context, DetailActivity.class);
-        detailsIntent.putExtra(Constants.RECORD_ID, recordId);
-        if (BirdaysApplication.isActivityVisible()) {
-            detailsIntent = intent;
-        }
-        else {
-            Log.i(TAG, "Birthdays application activity is not visible");
-        }
-        detailsIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        return detailsIntent;
+    private Intent getDetailsIntent(Context context, long recordId) {
+        return new Intent(context, DetailActivity.class)
+                .putExtra(Constants.RECORD_ID, recordId);
     }
 
     private Set<Long> getAdditionalNotificationOffsets(SharedPreferences preferences) {

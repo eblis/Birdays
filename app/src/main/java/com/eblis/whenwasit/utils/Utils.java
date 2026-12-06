@@ -48,12 +48,10 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
-import java.util.TimeZone;
 
 public class Utils {
 
     public static int BIRTHDAY_CLOSE_COLORS_DAYS = 1;
-    private static Calendar today = Calendar.getInstance();
 
     private static String getDateFormat() {
         Locale locale = Locale.getDefault();
@@ -71,10 +69,6 @@ public class Utils {
     public static String getDateWithoutYear(LocalDate date) {
         String yearlessPattern = getDateFormat().replaceAll("([^\\p{Alpha}']|('[\\p{Alpha}]+'))*y+([^\\p{Alpha}']|('[\\p{Alpha}]+'))*", "");
         return date != null ? date.toString(yearlessPattern) : "";
-    }
-
-    public static long getTimeOffset() {
-        return TimeZone.getDefault().getOffset(today.getTimeInMillis());
     }
 
     /**

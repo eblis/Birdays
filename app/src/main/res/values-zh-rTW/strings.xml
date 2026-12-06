@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">點擊此處從設備中導入連絡人 (支援 ISO 8601)</string>
     <string name="export_records">匯出記錄 (Beta)</string>
     <string name="export_records_summary">使用備份創建 XML 檔</string>
-    <string name="ext_storage_error">外部存儲不可用</string>
     <string name="exporting_records">正在匯出記錄…</string>
-    <string name="backup_finished">備份完成, 中的 XML 檔\u0020</string>
     <string name="recover_records">恢復記錄 (Beta)</string>
     <string name="recover_records_summary">選擇帶有備份的 XML 檔</string>
     <string name="recover_records_error">無法執行操作，請安裝文件管理器</string>

@@ -1,21 +1,24 @@
 package com.eblis.whenwasit.utils;
 
-import android.content.ComponentName;
 import android.content.Context;
+import android.util.Log;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.ContactsContract;
-import android.telephony.PhoneNumberUtils;
 import android.widget.Toast;
 
 import com.eblis.whenwasit.R;
 import com.eblis.whenwasit.models.Person;
 
-import java.net.URLEncoder;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 
 public class CommunicationHelper {
+
+    private static final String TAG = "WhenWasIt::Communication";
     public static void sendEmail(Context context, String email) {
         context.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SENDTO)
                 .setType(Constants.TYPE_EMAIL)
@@ -37,7 +40,27 @@ public class CommunicationHelper {
                 .setData(Uri.parse(Constants.SMSTO + phoneNumber)), null));
     }
 
+    /** contactId -> has a WhatsApp account; filled lazily, cleared after a contacts import. */
+    private static final Map<Long, Boolean> WHATSAPP_CACHE = new ConcurrentHashMap<>();
+
+    public static void clearCache() {
+        WHATSAPP_CACHE.clear();
+    }
+
     public static boolean hasWhatsapp(Context context, Person person) {
+        final Long contactId = person.getContactId();
+        if (contactId == null || contactId <= 0) {
+            return false;
+        }
+        Boolean cached = WHATSAPP_CACHE.get(contactId);
+        if (cached == null) {
+            cached = queryHasWhatsapp(context, person);
+            WHATSAPP_CACHE.put(contactId, cached);
+        }
+        return cached;
+    }
+
+    private static boolean queryHasWhatsapp(Context context, Person person) {
         try {
             String[] projection = new String[] { ContactsContract.RawContacts._ID };
             String selection = ContactsContract.Data.CONTACT_ID + " = ? AND account_type IN (?)";
@@ -57,52 +80,42 @@ public class CommunicationHelper {
 
     }
 
+    /**
+     * Returns the contact's WhatsApp number in international format without '+', taken from the
+     * WhatsApp account data (DATA1 holds the id, e.g. "40712345678@s.whatsapp.net").
+     * Falls back to the stored phone number.
+     */
     public static String getWhatsappPhoneNumber(Context context, Person person) {
-        String[] projection = new String[] { ContactsContract.Data.DATA3 };
-        String selection = ContactsContract.Data.MIMETYPE + " LIKE ? AND " + ContactsContract.Data.RAW_CONTACT_ID + " = ? ";
-        String[] selectionArgs = new String[] { "%whatsapp%", person.getContactId().toString() };
-        Cursor cursor = context.getContentResolver().query(ContactsContract.Data.CONTENT_URI, projection, selection, selectionArgs, "1 LIMIT 1");
-        try {
-            if (cursor != null) {
-                if (cursor.moveToNext()) {
-                    return cursor.getString(0);
+        if (person.getContactId() != null && person.getContactId() > 0) {
+            String[] projection = new String[] { ContactsContract.Data.DATA1 };
+            String selection = ContactsContract.Data.MIMETYPE + " LIKE ? AND " + ContactsContract.Data.CONTACT_ID + " = ?";
+            String[] selectionArgs = new String[] { "%whatsapp%", person.getContactId().toString() };
+            try (Cursor cursor = context.getContentResolver().query(ContactsContract.Data.CONTENT_URI, projection, selection, selectionArgs, null)) {
+                while (cursor != null && cursor.moveToNext()) {
+                    final String jid = cursor.getString(0);
+                    if (jid != null && jid.contains("@")) {
+                        return jid.substring(0, jid.indexOf('@'));
+                    }
                 }
+            } catch (Exception ex) {
+                Log.w(TAG, "Could not read WhatsApp number", ex);
             }
         }
-        finally {
-            if (cursor != null) {
-                cursor.close();
-            }
-        }
-
         return person.getPhoneNumber();
     }
 
+    /**
+     * Opens a WhatsApp chat with the person through the official wa.me link.
+     */
     public static void whatsapp(Context context, Person person) {
-//        try {
-            final String phone = PhoneNumberUtils.stripSeparators(getWhatsappPhoneNumber(context, person)).replace("+", "");
-//            PackageManager packageManager = context.getPackageManager();
-//            Intent i = new Intent(Intent.ACTION_VIEW);
-//
-//            String url = "https://api.whatsapp.com/send?phone="+ phone +"&text=" + URLEncoder.encode(context.getString(R.string.happy_birthday), "UTF-8");
-//            i.setPackage("com.whatsapp");
-//            i.setData(Uri.parse(url));
-//            if (i.resolveActivity(packageManager) != null) {
-//                context.startActivity(i);
-//            }
-//        } catch (Exception e){
-//            Toast.makeText(context, "Could not open WhatsApp messenger: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-//        }
-
-        Intent intent = new Intent(Intent.ACTION_MAIN)
-                //.setAction(Intent.ACTION_SEND)
-                .setComponent(new ComponentName("com.whatsapp","com.whatsapp.Conversation"))
-                .putExtra(Intent.EXTRA_TEXT, context.getText(R.string.happy_birthday))
-                .putExtra("jid", phone + "@s.whatsapp.net");
-                //.setType("text/plain");
-                //.setPackage("com.whatsapp");
-
-        context.startActivity(intent);
+        final String number = getWhatsappPhoneNumber(context, person);
+        final String digits = number == null ? "" : number.replaceAll("[^0-9]", "");
+        final Uri uri = Uri.parse("https://wa.me/" + digits + "?text=" + Uri.encode(context.getString(R.string.happy_birthday)));
+        try {
+            context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException ex) {
+            Toast.makeText(context, R.string.web_search_error, Toast.LENGTH_SHORT).show();
+        }
     }
 
     public static void genericContact(Context context, Person person) {

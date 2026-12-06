@@ -16,16 +16,13 @@
 
 package com.eblis.whenwasit.backup;
 
-import android.content.ContentUris;
 import android.content.Context;
-import android.database.Cursor;
 import android.net.Uri;
-import android.os.Environment;
-import android.provider.DocumentsContract;
+import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Toast;
 
 import com.eblis.whenwasit.R;
-import com.eblis.whenwasit.alarm.AlarmHelper;
 import com.eblis.whenwasit.database.DbHelper;
 import com.eblis.whenwasit.models.AnniversaryType;
 import com.eblis.whenwasit.models.Person;
@@ -33,22 +30,29 @@ import com.eblis.whenwasit.utils.Utils;
 
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalDate;
-import org.joda.time.LocalTime;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.text.SimpleDateFormat;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Reads records from an XML backup (written by {@link ExportHelper}) picked with ACTION_OPEN_DOCUMENT.
+ * Older backups may lack the label, type, category and timestamp fields; those get defaults.
+ */
 public class RecoverHelper {
 
-    // XML constants
+    private static final String TAG = "WhenWasIt::Recover";
+
+    /** Backups are XML, but file managers and cloud drives report them with different MIME types. */
+    public static final String[] MIME_TYPES = {"text/xml", "application/xml", "application/octet-stream"};
+
+    // XML constants, must stay in sync with ExportHelper
     private static final String PERSON = "person";
     private static final String NAME = "name";
     private static final String DATE = "date";
@@ -60,157 +64,118 @@ public class RecoverHelper {
     private static final String ANNIVERSARY_TYPE = "anniversary_type";
     private static final String TIMESTAMP = "timestamp";
 
-    // Exceptions constants
-    private static final String XML_PULL_PARSER_EXCEPTION = "XmlPullParserException";
-    private static final String FILE_NOT_FOUND_EXCEPTION = "FileNotFoundException";
-    private static final String IO_EXCEPTION = "IOException";
-
-    // Path constants
-    private static final String PRIMARY = "primary";
-    private static final String CONTENT_DOWNLOADS = "content://downloads/public_downloads";
-    private static final String AUTHORITY_EXTERNAL_STORAGE = "com.android.externalstorage.documents";
-    private static final String AUTHORITY_DOWNLOADS = "com.android.providers.downloads.documents";
-    private static final String COLUMN_DATA = "_data";
-
-    private Context context;
+    private final Context context;
 
     public RecoverHelper(Context context) {
         this.context = context;
     }
 
-    public void recoverRecords(Context context, Uri uri) {
-        String path = getPath(context, uri);
-        if (path == null) path = uri.getPath();
-        XmlPullParserFactory pullParserFactory;
-        try {
-            pullParserFactory = XmlPullParserFactory.newInstance();
-            pullParserFactory.setNamespaceAware(true);
-            XmlPullParser parser = pullParserFactory.newPullParser();
-            File file = new File("storage/emulated/0/Download").listFiles()[0];
-            FileInputStream inputStream = new FileInputStream(file);
-            parser.setInput(new InputStreamReader(inputStream));
-            parseXml(parser);
-            Utils.notifyWidget(context);
-            Toast.makeText(context, R.string.records_recovered, Toast.LENGTH_LONG).show();
-        } catch (XmlPullParserException e) {
-            Toast.makeText(context, XML_PULL_PARSER_EXCEPTION, Toast.LENGTH_LONG).show();
-        } catch (FileNotFoundException e) {
-            Toast.makeText(context, FILE_NOT_FOUND_EXCEPTION, Toast.LENGTH_LONG).show();
+    public void recoverRecords(Uri uri) {
+        final List<Person> persons;
+        try (InputStream inputStream = context.getContentResolver().openInputStream(uri)) {
+            if (inputStream == null) {
+                throw new IOException("No input stream for " + uri);
+            }
+            XmlPullParserFactory factory = XmlPullParserFactory.newInstance();
+            factory.setNamespaceAware(true);
+            XmlPullParser parser = factory.newPullParser();
+            parser.setInput(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
+            persons = parseXml(parser);
+        } catch (Exception ex) {
+            Log.e(TAG, "Could not read backup " + uri, ex);
+            Toast.makeText(context, R.string.recover_failed, Toast.LENGTH_LONG).show();
+            return;
         }
+
+        final DbHelper dbHelper = DbHelper.getInstance(context);
+        final List<Person> dbPersons = dbHelper.query().getPersons();
+        for (Person person : persons) {
+            if (Utils.getPersonAlreadyInDb(person, dbPersons) == null) {
+                dbHelper.addRecord(person);
+                dbPersons.add(person);
+            }
+        }
+        Utils.notifyWidget(context);
+        Toast.makeText(context, R.string.records_recovered, Toast.LENGTH_LONG).show();
     }
 
-    private void parseXml(XmlPullParser parser) {
-        DbHelper dbHelper = new DbHelper(context);
-        List<Person> dbPersons = dbHelper.query().getPersons();
+    private List<Person> parseXml(XmlPullParser parser) throws XmlPullParserException, IOException {
+        final List<Person> persons = new ArrayList<>();
         Person person = null;
         int index = 1;
 
-        try {
-            int eventType = parser.getEventType();
-
-            while (eventType != XmlPullParser.END_DOCUMENT) {
-                String name;
-                switch (eventType) {
-                    case XmlPullParser.START_DOCUMENT:
-                        break;
-                    case XmlPullParser.START_TAG:
-                        name = parser.getName();
-                        if (name.equals(PERSON)) {
-                            person = new Person();
-                        } else if (person != null) {
-                            switch (name) {
-                                case NAME:
-                                    person.setName(parser.nextText());
-                                    break;
-                                case DATE:
-                                    person.setDate(new LocalDate(parser.nextText(), DateTimeZone.UTC));
-                                    break;
-                                case YEAR_UNKNOWN:
-                                    person.setYearUnknown(Boolean.valueOf(parser.nextText()));
-                                    break;
-                                case PHONE_NUMBER:
-                                    person.setPhoneNumber(parser.nextText());
-                                    break;
-                                case EMAIL:
-                                    person.setEmail(parser.nextText());
-                                    break;
-                                case CATEGORY:
-                                    person.setContactCategory(parser.nextText());
-                                    break;
-                                case ANNIVERSARY_LABEL:
-                                    person.setAnniversaryLabel(parser.nextText());
-                                    break;
-                                case ANNIVERSARY_TYPE:
-                                    person.setAnniversaryType(AnniversaryType.valueOf(parser.nextText()));
-                                    break;
-                                case TIMESTAMP:
-                                    person.setTimeStamp(Long.parseLong(parser.nextText()));
-                                    break;
-                            }
-                        }
-                        break;
-                    case XmlPullParser.END_TAG:
-                        name = parser.getName();
-                        if (person != null && person.getTimeStamp() == 0) {
-                            // we don't have a timestamp, parse one now from date
-                            person.setTimeStamp(person.getDate().toDate().getTime() / 1000 + index++);
-                        }
-                        if (name.equals(PERSON) && person != null && person.getDate() != null) {
-                            if (Utils.getPersonAlreadyInDb(person, dbPersons) == null) {
-                                dbHelper.addRecord(person);
-                                dbPersons.add(person);
-                            }
-                        }
-                        break;
+        int eventType = parser.getEventType();
+        while (eventType != XmlPullParser.END_DOCUMENT) {
+            if (eventType == XmlPullParser.START_TAG) {
+                final String name = parser.getName();
+                if (PERSON.equals(name)) {
+                    person = new Person();
+                } else if (person != null) {
+                    readField(person, name, parser.nextText());
                 }
-                eventType = parser.next();
+            } else if (eventType == XmlPullParser.END_TAG && PERSON.equals(parser.getName())) {
+                if (person != null && person.getDate() != null && !TextUtils.isEmpty(person.getName())) {
+                    applyDefaults(person, index++);
+                    persons.add(person);
+                } else {
+                    Log.w(TAG, "Skipping incomplete record " + person);
+                }
+                person = null;
             }
-        } catch (XmlPullParserException e) {
-            Toast.makeText(context, XML_PULL_PARSER_EXCEPTION, Toast.LENGTH_LONG).show();
-        } catch (IOException e) {
-            Toast.makeText(context, IO_EXCEPTION, Toast.LENGTH_LONG).show();
+            eventType = parser.next();
         }
+        return persons;
     }
 
-    private String getPath(Context context, Uri uri) {
-        if (isExternalStorageDocument(uri)) {
-            String docId = DocumentsContract.getDocumentId(uri);
-            String[] split = docId.split(":");
-            String type = split[0];
-
-            if (PRIMARY.equalsIgnoreCase(type)) {
-                return Environment.getExternalStorageDirectory() + "/" + split[1];
-            }
-        } else if (isDownloadsDocument(uri)) {
-            String id = DocumentsContract.getDocumentId(uri);
-            Uri contentUri = Uri.parse(id.split(":")[1]);
-            return getDataColumn(context, contentUri);
-        }
-        return null;
-    }
-
-    private boolean isExternalStorageDocument(Uri uri) {
-        return uri.getAuthority().equals(AUTHORITY_EXTERNAL_STORAGE);
-    }
-
-    private boolean isDownloadsDocument(Uri uri) {
-        return uri.getAuthority().equals(AUTHORITY_DOWNLOADS);
-    }
-
-    private String getDataColumn(Context context, Uri uri) {
-        Cursor cursor = null;
-        String column = COLUMN_DATA;
-        String[] projection = {column};
+    private void readField(Person person, String tag, String value) {
         try {
-            cursor = context.getContentResolver().query(uri, projection, null, null, null);
-            if (cursor != null && cursor.moveToFirst()) {
-                int index = cursor.getColumnIndexOrThrow(column);
-                return cursor.getString(index);
+            switch (tag) {
+                case NAME:
+                    person.setName(value);
+                    break;
+                case DATE:
+                    person.setDate(new LocalDate(value, DateTimeZone.UTC));
+                    break;
+                case YEAR_UNKNOWN:
+                    person.setYearUnknown(Boolean.parseBoolean(value));
+                    break;
+                case PHONE_NUMBER:
+                    person.setPhoneNumber(value);
+                    break;
+                case EMAIL:
+                    person.setEmail(value);
+                    break;
+                case CATEGORY:
+                    person.setContactCategory(value);
+                    break;
+                case ANNIVERSARY_LABEL:
+                    person.setAnniversaryLabel(value);
+                    break;
+                case ANNIVERSARY_TYPE:
+                    person.setAnniversaryType(AnniversaryType.valueOf(value));
+                    break;
+                case TIMESTAMP:
+                    person.setTimeStamp(Long.parseLong(value));
+                    break;
             }
-        } finally {
-            if (cursor != null)
-                cursor.close();
+        } catch (IllegalArgumentException ex) {
+            // covers NumberFormatException and unknown enum values; the field keeps its default
+            Log.w(TAG, "Ignoring invalid value '" + value + "' for <" + tag + ">", ex);
         }
-        return null;
+    }
+
+    private void applyDefaults(Person person, int index) {
+        if (person.getAnniversaryType() == null) {
+            person.setAnniversaryType(AnniversaryType.BIRTHDAY);
+        }
+        if (TextUtils.isEmpty(person.getAnniversaryLabel())) {
+            person.setAnniversaryLabel(context.getString(R.string.birthday));
+        }
+        if (TextUtils.isEmpty(person.getContactCategory())) {
+            person.setContactCategory(context.getString(R.string.friends));
+        }
+        if (person.getTimeStamp() == 0) {
+            person.setTimeStamp(System.currentTimeMillis() + index);
+        }
     }
 }

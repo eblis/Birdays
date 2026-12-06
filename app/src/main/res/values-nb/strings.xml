@@ -143,9 +143,7 @@
     <string name="contacts_import_summary">Trykk her for å importere kontaktene fra enheten din (støtter ISO 8601)</string>
     <string name="export_records">Overfør lapper (Beta)</string>
     <string name="export_records_summary">Lag XML-filen med sikkerhetskopi</string>
-    <string name="ext_storage_error">Ekstern lagring er ikke tilgjengelig</string>
     <string name="exporting_records">Overfører lapper…</string>
-    <string name="backup_finished">Sikkerhetskopi fullført, XML-filen er i\u0020</string>
     <string name="recover_records">Gjenopprett lapper (Beta)</string>
     <string name="recover_records_summary">Velg XML-filen med sikkerhetskopi</string>
     <string name="recover_records_error">Kunne ikke utføre handling, vennligst installér filbehandleren</string>

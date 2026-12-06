@@ -70,7 +70,8 @@ import java.util.Set;
 public class SettingsActivity extends AppCompatActivity implements ContactsHelper.LoadingContactsListener {
 
     private static final String DO_NOT_SHOW_OPTIMIZATION_ALERT = "DO_NOT_SHOW_OPTIMIZATION_ALERT";
-    private static final int FILE_MANAGER = 5;
+    private static final int RECOVER_FILE = 5;
+    private static final int EXPORT_FILE = 6;
 
     private AppCompatCheckBox cbDoNotShowAgain;
     private SharedPreferences preferences;
@@ -170,28 +171,6 @@ public class SettingsActivity extends AppCompatActivity implements ContactsHelpe
             if (!preferences.getBoolean(Constants.WRONG_CONTACTS_FORMAT, false)) {
                 new ContactsHelper(this, getContentResolver()).loadContactsWithProgress(preferences);
             }
-        } else if (PermissionManager.writingSdPermissionGranted(this)) {
-            if (requestCode == Constants.WRITE_EXTERNAL_STORAGE_PERMISSION_CODE) {
-                new ExportHelper(this).exportRecords();
-            } else if (requestCode == Constants.READ_EXTERNAL_STORAGE_PERMISSION_CODE) {
-                try {
-                    Intent intent = new Intent(Intent.ACTION_GET_CONTENT)
-                            .setType("text/xml")
-                            .addCategory(Intent.CATEGORY_OPENABLE)
-                            .putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-                    startActivityForResult(Intent.createChooser(intent, null), FILE_MANAGER);
-                } catch (ActivityNotFoundException e) {
-                    Toast.makeText(this, R.string.recover_records_error, Toast.LENGTH_LONG).show();
-                }
-            }
-        }
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == FILE_MANAGER && resultCode == RESULT_OK) {
-            new RecoverHelper(this).recoverRecords(this, data.getData());
         }
     }
 
@@ -327,11 +306,11 @@ public class SettingsActivity extends AppCompatActivity implements ContactsHelpe
             findPreference(getString(R.string.export_key)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
-                    if (PermissionManager.writingSdPermissionGranted(getActivity())) {
-                        new ExportHelper(getActivity()).exportRecords();
-                    } else {
-                        PermissionManager.requestWritingSdPermission(getActivity());
-                    }
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                            .addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType(ExportHelper.MIME_TYPE)
+                            .putExtra(Intent.EXTRA_TITLE, ExportHelper.getBackupFileName());
+                    startFilePicker(intent, EXPORT_FILE);
                     return true;
                 }
             });
@@ -342,20 +321,11 @@ public class SettingsActivity extends AppCompatActivity implements ContactsHelpe
             findPreference(getString(R.string.recover_key)).setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
-                    if (PermissionManager.writingSdPermissionGranted(getActivity())) {
-                        try {
-                            Intent intent = new Intent(Intent.ACTION_GET_CONTENT)
-                                    .setType("text/xml")
-                                    .addCategory(Intent.CATEGORY_OPENABLE)
-                                    .putExtra(Intent.EXTRA_LOCAL_ONLY, true);
-                            startActivityForResult(intent, FILE_MANAGER);
-                        } catch (ActivityNotFoundException e) {
-                            Toast.makeText(getActivity(), R.string.recover_records_error,
-                                    Toast.LENGTH_LONG).show();
-                        }
-                    } else {
-                        PermissionManager.requestReadingSdPermission(getActivity());
-                    }
+                    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                            .addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType("*/*")
+                            .putExtra(Intent.EXTRA_MIME_TYPES, RecoverHelper.MIME_TYPES);
+                    startFilePicker(intent, RECOVER_FILE);
                     return true;
                 }
             });
@@ -462,8 +432,24 @@ public class SettingsActivity extends AppCompatActivity implements ContactsHelpe
         @Override
         public void onActivityResult(int requestCode, int resultCode, Intent data) {
             super.onActivityResult(requestCode, resultCode, data);
-            if (requestCode == FILE_MANAGER && resultCode == RESULT_OK) {
-                new RecoverHelper(getActivity()).recoverRecords(getActivity(), data.getData());
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                return;
+            }
+            if (requestCode == RECOVER_FILE) {
+                new RecoverHelper(getActivity()).recoverRecords(data.getData());
+            } else if (requestCode == EXPORT_FILE) {
+                new ExportHelper(getActivity()).exportRecords(data.getData());
+            }
+        }
+
+        /**
+         * Opens the system file picker; it needs no storage permission.
+         */
+        private void startFilePicker(Intent intent, int requestCode) {
+            try {
+                startActivityForResult(intent, requestCode);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(getActivity(), R.string.recover_records_error, Toast.LENGTH_LONG).show();
             }
         }
 

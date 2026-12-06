@@ -38,12 +38,14 @@ public class DbQueryManager {
 
     private SQLiteDatabase database;
 
-    private static final Person emptyPerson = new Person(0, 0L, "Unknown person", System.currentTimeMillis(), false, "no phone", "no email", "Birthday", AnniversaryType.BIRTHDAY, "no category");
 
     DbQueryManager(SQLiteDatabase database) {
         this.database = database;
     }
 
+    /**
+     * Returns the person with this record id, or null if there is none.
+     */
     public Person getPerson(long contactId) {
         final List<Person> candidates = getPersons(DbHelper.DB_PERSONS, null, DbHelper.SELECTION_RECORD_ID, new String[]{Long.toString(contactId)}, null, null, null, null);
 
@@ -51,7 +53,7 @@ public class DbQueryManager {
             return candidates.get(0);
         }
 
-        return emptyPerson;
+        return null;
     }
 
 
@@ -141,27 +143,6 @@ public class DbQueryManager {
         });
     }
 
-    public List<Person> getFamousBornThisDay(LocalDate dayOfBirthday) {
-        final List<Person> persons = new ArrayList<>();
-
-        final Cursor cursor = database.query(DbHelper.DB_FAMOUS, null, null, null, null, null, null);
-
-        if (cursor.moveToFirst()) {
-            do {
-                final String name = getName(cursor);
-                final LocalDate date = new LocalDate(getDate(cursor));
-
-                if (date.getMonthOfYear() == dayOfBirthday.getMonthOfYear() && date.getDayOfMonth() == dayOfBirthday.getDayOfMonth()) {
-                    final Person person = new Person(name, date);
-                    persons.add(person);
-                }
-            } while (cursor.moveToNext());
-        }
-        cursor.close();
-
-        return persons;
-    }
-
     private Long getRecordId(Cursor cursor) {
         return cursor.getLong(cursor.getColumnIndex(BaseColumns._ID));
     }
@@ -196,7 +177,15 @@ public class DbQueryManager {
     }
 
     private AnniversaryType getAnniversaryType(Cursor cursor) {
-        return AnniversaryType.valueOf(cursor.getString(cursor.getColumnIndex(DbHelper.COLUMN_ANNIVERSARY_TYPE)));
+        final String type = cursor.getString(cursor.getColumnIndex(DbHelper.COLUMN_ANNIVERSARY_TYPE));
+        if (type != null) {
+            try {
+                return AnniversaryType.valueOf(type);
+            } catch (IllegalArgumentException ex) {
+                // unknown value, fall back to the default below
+            }
+        }
+        return AnniversaryType.BIRTHDAY;
     }
 
     private String getEmail(Cursor cursor) {

@@ -231,7 +231,7 @@ public class ContactsHelper {
     }
 
     public void updateContactsNow() {
-        DbHelper dbHelper = new DbHelper(context);
+        DbHelper dbHelper = DbHelper.getInstance(context);
 
         List<Person> dbPersons = dbHelper.query().getPersons();
         List<Person> contacts = getAllContactsWithBirthdays(contentResolver);
@@ -244,11 +244,13 @@ public class ContactsHelper {
             }
             else {
                 person.setId(existing.getId());
-                person.setTimeStamp(existing.getTimeStamp()); //make sure they're the same for update purposes
                 person.setContactCategory(existing.getContactCategory());
                 dbHelper.updateRecord(person);
             }
         }
+        // photos or WhatsApp accounts may have changed
+        ContactPhotoLoader.clear();
+        CommunicationHelper.clearCache();
     }
 
     public interface LoadingContactsListener {
