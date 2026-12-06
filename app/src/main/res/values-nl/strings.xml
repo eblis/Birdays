@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Synchronisatie</string>
     <string name="action_settings">Instellingen</string>
     <string name="action_delete">Verwijderen</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Dagen sinds geboorte</string>
     <string name="zodiac_sign">Sterrenbeeld</string>
     <string name="season_picture">Seizoensafbeelding</string>
-    <string name="calendar">Kalender</string>
     <string name="call">Bellen</string>
     <string name="chat">Gesprek</string>
     <string name="born_on_this_day">Op deze dag geboren</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Record bewerkt</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, Samsung-apparaten beperken het aantal alarmen dat u kunt registreren</string>
     <string name="channel_name">Verjaardagen</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Meldingstoon</string>
-    <string name="ringtone_summary">Kies een toon voor meldingen. Standaard wordt de apparaattoon gebruikt</string>
     <string name="silent">Geen</string>
     <string name="help">Hulp</string>
     <string name="tap_here">Klik hier als u geen meldingen ontvangt</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Tik hier om contacten van uw apparaat te importeren (ondersteunt ISO 8601)</string>
     <string name="export_records">Records exporteren (Beta)</string>
     <string name="export_records_summary">Maak het XML-bestand met de back-up</string>
-    <string name="exporting_records">Records exporteren…</string>
     <string name="recover_records">Records herstellen (Beta)</string>
     <string name="recover_records_summary">Kies het XML-bestand met back-up</string>
     <string name="recover_records_error">Actie niet toegestaan, installeer de bestandsbeheerder</string>
     <string name="records_recovered">Records hersteld</string>
     <!-- General -->
     <string name="general">Algemeen</string>
-    <string name="night_mode">Nachtmodus</string>
     <string name="start_page">Startpagina</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Huidige</item>
+        <item>Dit jaar</item>
         <item>Toekomst</item>
     </string-array>
 
-    <string name="displayed_age_changes">Start een toepassing opnieuw om deze wijzigingen van kracht te laten worden</string>
-    <string name="restart_now">Nu opnieuw opstarten</string>
     <string name="later">Later</string>
     <string name="rate_app">Beoordeel app</string>
     <string name="share_text">Vergeet u meestal uw familie, vrienden of collega\'s te feliciteren met hun verjaardag? WhenWasIt zal u eraan herinneren!\n\n</string>
@@ -2860,4 +2853,28 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Type jubileum</string>
+    <string name="contact_category">Contactcategorie</string>
+    <string name="generic_message">Kies een app om te feliciteren</string>
+    <string name="friends">Vrienden</string>
+    <string name="family">Familie</string>
+    <string name="automatic_contacts_import_title">Automatisch contacten importeren</string>
+    <string name="contacts_import_enabled_summary">Contacten elke dag automatisch importeren</string>
+    <string name="add_contacts_recommendation">Hoewel u contacten handmatig kunt toevoegen, wordt aanbevolen verjaardagen in Google Contacten in te voeren en automatische synchronisatie in te schakelen</string>
+    <string name="contacts_import_disabled_summary">Automatisch importeren uitgeschakeld</string>
+    <string name="record_not_found">Dit record bestaat niet meer</string>
+    <string name="backup_saved">Back-up opgeslagen in %1$s</string>
+    <string name="backup_failed">Back-up mislukt</string>
+    <string name="recover_failed">Kan het back-upbestand niet lezen</string>
+    <string name="share_app">App delen</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Zoeken</string>
+    <string name="theme">Thema</string>
+    <string name="theme_system">Systeemstandaard</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="privacy_choices">Privacykeuzes</string>
 </resources>

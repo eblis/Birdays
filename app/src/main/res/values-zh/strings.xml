@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">同步</string>
     <string name="action_settings">设置</string>
     <string name="action_delete">删除</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">出生后的天数</string>
     <string name="zodiac_sign">星座</string>
     <string name="season_picture">季节图片</string>
-    <string name="calendar">日历</string>
     <string name="call">呼叫</string>
     <string name="chat">聊天</string>
     <string name="born_on_this_day">在这一天出生</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">记录已编辑</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException，三星设备限制你可以注册的警报数量</string>
     <string name="channel_name">生日</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">通知铃声</string>
-    <string name="ringtone_summary">选择通知的声音。默认使用设备设置的铃声</string>
     <string name="silent">无</string>
     <string name="help">帮助</string>
     <string name="tap_here">如果没有收到通知，请点击此处</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">点击此处从设备中导入联系人 (支持 ISO 8601)</string>
     <string name="export_records">导出记录 (Beta)</string>
     <string name="export_records_summary">创建带有备份的 XML 文件</string>
-    <string name="exporting_records">正在导出记录…</string>
     <string name="recover_records">恢复记录 (Beta)</string>
     <string name="recover_records_summary">选择带有备份的 XML 文件</string>
     <string name="recover_records_error">无法执行操作，请安装文件管理器</string>
     <string name="records_recovered">恢复的记录</string>
     <!-- General -->
     <string name="general">通用</string>
-    <string name="night_mode">夜间模式</string>
     <string name="start_page">首页</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>当前</item>
+        <item>今年</item>
         <item>未来</item>
     </string-array>
 
-    <string name="displayed_age_changes">要让更改生效，你必须重新启动应用程序</string>
-    <string name="restart_now">立即重启</string>
     <string name="later">稍后</string>
     <string name="rate_app">为本软件评分</string>
     <string name="share_app">分享</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">纪念日类型</string>
+    <string name="contact_category">联系人类别</string>
+    <string name="generic_message">选择发送生日祝福的应用</string>
+    <string name="friends">朋友</string>
+    <string name="family">家人</string>
+    <string name="automatic_contacts_import_title">自动导入联系人</string>
+    <string name="contacts_import_enabled_summary">每天自动导入联系人</string>
+    <string name="add_contacts_recommendation">虽然可以手动添加联系人，但建议在 Google 通讯录中添加生日并启用自动同步</string>
+    <string name="contacts_import_disabled_summary">自动导入已停用</string>
+    <string name="record_not_found">此记录已不存在</string>
+    <string name="backup_saved">备份已保存到 %1$s</string>
+    <string name="backup_failed">备份失败</string>
+    <string name="recover_failed">无法读取备份文件</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">搜索</string>
+    <string name="theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="privacy_choices">隐私选项</string>
 </resources>

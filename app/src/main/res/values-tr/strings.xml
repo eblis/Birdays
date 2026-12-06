@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Senkronizasyon</string>
     <string name="action_settings">Ayarlar</string>
     <string name="action_delete">Sil</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Doğumdan beri</string>
     <string name="zodiac_sign">Burç</string>
     <string name="season_picture">Sezon resmi</string>
-    <string name="calendar">Takvim</string>
     <string name="call">Ara</string>
     <string name="chat">Sohbet</string>
     <string name="born_on_this_day">Bu gün doğan</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Kayıt düzenlendi</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, Samsung cihazlar kayıt olabilirsiniz alarm sayısını kısıtlayın</string>
     <string name="channel_name">Doğum Günleri</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Bildirim sesi</string>
-    <string name="ringtone_summary">Bildirim için bir ses seçin. Cihaz ayarlarından varsayılan olarak ton kullanılır</string>
     <string name="silent">Yok</string>
     <string name="help">Yardım</string>
     <string name="tap_here">Bildirimleri almadıysanız, buraya dokunun</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">(ISO 8601 destekler), aygıtınızdan kişileri almak için buraya dokunun</string>
     <string name="export_records">Verme kayıtları (Beta)</string>
     <string name="export_records_summary">Yedekleme ile XML dosyasını oluştur</string>
-    <string name="exporting_records">Kayıtları dışa aktarılıyor…</string>
     <string name="recover_records">Kayıtları iyileştir (Beta)</string>
     <string name="recover_records_summary">Yedekleme ile XML dosyasını seçin</string>
     <string name="recover_records_error">İşlem yapılamadı, lütfen web tarayıcısı yükleyin</string>
     <string name="records_recovered">Kayıtları kurtarıldı</string>
     <!-- General -->
     <string name="general">Genel</string>
-    <string name="night_mode">Gece modu</string>
     <string name="start_page">Başlangıç sayfası</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Mevcut</item>
+        <item>Bu yıl</item>
         <item>Gelecek</item>
     </string-array>
 
-    <string name="displayed_age_changes">Bu değişikliklerin etkili olabilmesi için uygulamayı yeniden başlatmalısın</string>
-    <string name="restart_now">Şimdi yeniden başlat</string>
     <string name="later">Daha Sonra</string>
     <string name="rate_app">Bizi değerlendirin</string>
     <string name="share_app">Uygulamayi paylaş</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Yıl dönümü türü</string>
+    <string name="contact_category">Kişi kategorisi</string>
+    <string name="generic_message">Doğum gününü kutlamak için uygulama seçin</string>
+    <string name="friends">Arkadaşlar</string>
+    <string name="family">Aile</string>
+    <string name="automatic_contacts_import_title">Kişileri otomatik içe aktarma</string>
+    <string name="contacts_import_enabled_summary">Kişileri her gün otomatik olarak içe aktar</string>
+    <string name="add_contacts_recommendation">Kişiler elle eklenebilse de doğum günlerini Google Kişiler\'e eklemeniz ve otomatik senkronizasyonu açmanız önerilir</string>
+    <string name="contacts_import_disabled_summary">Otomatik içe aktarma kapalı</string>
+    <string name="record_not_found">Bu kayıt artık mevcut değil</string>
+    <string name="backup_saved">Yedek %1$s konumuna kaydedildi</string>
+    <string name="backup_failed">Yedekleme başarısız oldu</string>
+    <string name="recover_failed">Yedek dosyası okunamadı</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Ara</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Sistem varsayılanı</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="privacy_choices">Gizlilik seçenekleri</string>
 </resources>

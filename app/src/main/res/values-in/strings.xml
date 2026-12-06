@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Sinkronisasi</string>
     <string name="action_settings">Pengaturan</string>
     <string name="action_delete">Hapus</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Hari sejak lahir</string>
     <string name="zodiac_sign">Zodiak</string>
     <string name="season_picture">Gambar musim</string>
-    <string name="calendar">Kalender</string>
     <string name="call">Panggilan</string>
     <string name="chat">Obrolan</string>
     <string name="born_on_this_day">Lahir hari ini</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Mengedit catatan</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, perangkat Samsung membatasi jumlah alarm yang bisa Anda daftarkan</string>
     <string name="channel_name">Ulang tahun</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Nada notifikasi</string>
-    <string name="ringtone_summary">Pilih nada notifikasi. Suara standarnya adalah dari pengaturan perangkat</string>
     <string name="silent">Tidak ada</string>
     <string name="help">Bantuan</string>
     <string name="tap_here">Ketuk di sini jika Anda tidak menerima notifikasi</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Ketuk di sini untuk mengimpor kontak dari perangkat Anda (mendukung ISO 8601)</string>
     <string name="export_records">Ekspor catatan (Beta)</string>
     <string name="export_records_summary">Buat berkas XML dengan cadangan</string>
-    <string name="exporting_records">Mengekspor catatan…</string>
     <string name="recover_records">Memulihkan catatan (Beta)</string>
     <string name="recover_records_summary">Pilih berkas XML dengan cadangan</string>
     <string name="recover_records_error">Gagal melakukan tindakan, mohon pasang manajer berkas</string>
     <string name="records_recovered">Catatan dipulihkan</string>
     <!-- General -->
     <string name="general">Umum</string>
-    <string name="night_mode">Mode malam</string>
     <string name="start_page">Halaman awal</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Sekarang</item>
+        <item>Tahun ini</item>
         <item>Masa depan</item>
     </string-array>
 
-    <string name="displayed_age_changes">Anda harus menghidupkan ulang aplikasi untuk menerapkan perubahan</string>
-    <string name="restart_now">Hidupkan ulang sekarang</string>
     <string name="later">Nanti</string>
     <string name="rate_app">Beri nilai</string>
     <string name="share_app">Bagikan aplikasi</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Jenis peringatan</string>
+    <string name="contact_category">Kategori kontak</string>
+    <string name="generic_message">Pilih aplikasi untuk mengucapkan selamat ulang tahun</string>
+    <string name="friends">Teman</string>
+    <string name="family">Keluarga</string>
+    <string name="automatic_contacts_import_title">Impor kontak otomatis</string>
+    <string name="contacts_import_enabled_summary">Impor kontak secara otomatis setiap hari</string>
+    <string name="add_contacts_recommendation">Meskipun kontak dapat ditambahkan secara manual, disarankan untuk menambahkan tanggal ulang tahun melalui Google Kontak dan mengaktifkan sinkronisasi otomatis</string>
+    <string name="contacts_import_disabled_summary">Impor otomatis dinonaktifkan</string>
+    <string name="record_not_found">Catatan ini sudah tidak ada</string>
+    <string name="backup_saved">Cadangan disimpan di %1$s</string>
+    <string name="backup_failed">Pencadangan gagal</string>
+    <string name="recover_failed">Tidak dapat membaca file cadangan</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Cari</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Default sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="privacy_choices">Pilihan privasi</string>
 </resources>

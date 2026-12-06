@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Sincronizare</string>
     <string name="action_settings">Setări</string>
     <string name="action_delete">Șterge</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Numărul de zile de la prima aniversare</string>
     <string name="zodiac_sign">Semn zodical</string>
     <string name="season_picture">Poză pentru sezon</string>
-    <string name="calendar">Calendar</string>
     <string name="call">Apel</string>
     <string name="chat">Chat</string>
     <string name="born_on_this_day">Născut în această zi</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Înregistrare editată</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, aparatele Samsung restricționează numărul de alarme pe care le puteți înregistra</string>
     <string name="channel_name">Zile de naștere</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Tonul notificării</string>
-    <string name="ringtone_summary">Alege un ton pentru notificare. În mod implicit este folosit tonul de la setările aparatului</string>
     <string name="silent">Nici un sunet</string>
     <string name="help">Ajutor</string>
     <string name="tap_here">Dacă nu primiți notificații, apăsați aici</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Apăsați aici pentru a importa contactele de pe aparatul dumneavoastră (suportă ISO 8601)</string>
     <string name="export_records">Exportați înregistrările (Beta)</string>
     <string name="export_records_summary">Creați docmentul XML cu o copie de rezervă</string>
-    <string name="exporting_records">Se exportă înregistrări…</string>
     <string name="recover_records">Recuperați înregistrările (Beta)</string>
     <string name="recover_records_summary">Alegeți documentul XML cu o copie de rezervă</string>
     <string name="recover_records_error">Nu se poate efectua acțiunea, vă rugăm instalați managerul de fișiere</string>
     <string name="records_recovered">Înregistrările recuperate</string>
     <!-- General -->
     <string name="general">General</string>
-    <string name="night_mode">Mod nocturn</string>
     <string name="start_page">Pagină de start</string>
 
     <string-array name="start_page_entries">
@@ -167,8 +161,6 @@
         <item>Viitor</item>
     </string-array>
 
-    <string name="displayed_age_changes">Pentru ca schimbările să aibe loc, vă rugăm reporniți aplicația</string>
-    <string name="restart_now">Reporniți acum</string>
     <string name="later">Mai târziu</string>
     <string name="rate_app">Votați aplicația</string>
     <string name="share_app">Distribuiți aplicația</string>
@@ -2862,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Tipul aniversării</string>
+    <string name="contact_category">Categoria contactului</string>
+    <string name="generic_message">Alege o aplicație pentru a ura La mulți ani</string>
+    <string name="friends">Prieteni</string>
+    <string name="family">Familie</string>
+    <string name="automatic_contacts_import_title">Import automat al contactelor</string>
+    <string name="contacts_import_enabled_summary">Importă automat contactele în fiecare zi</string>
+    <string name="add_contacts_recommendation">Deși contactele pot fi adăugate manual, se recomandă adăugarea zilelor de naștere în Google Contacts și activarea sincronizării automate</string>
+    <string name="contacts_import_disabled_summary">Import automat dezactivat</string>
+    <string name="record_not_found">Această înregistrare nu mai există</string>
+    <string name="backup_saved">Copia de rezervă a fost salvată în %1$s</string>
+    <string name="backup_failed">Copia de rezervă a eșuat</string>
+    <string name="recover_failed">Fișierul copiei de rezervă nu a putut fi citit</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Caută</string>
+    <string name="theme">Temă</string>
+    <string name="theme_system">Implicit sistem</string>
+    <string name="theme_light">Luminoasă</string>
+    <string name="theme_dark">Întunecată</string>
+    <string name="privacy_choices">Opțiuni de confidențialitate</string>
 </resources>

@@ -20,19 +20,6 @@
     <color name="color_primary">#212121</color>
     <color name="color_primary_dark">#000000</color>
     <color name="color_accent">#68EFAD</color>
-    <color name="tab_color_main">#68EFAD</color>
-    <color name="tab_text_disabled">#80FFFFFF</color>
-    <color name="primary_text">#FFFFFF</color>
-    <color name="secondary_text">#B3FFFFFF</color>
-    <color name="blue_to_green">#68EFAD</color>
-    <color name="disabled">#80FFFFFF</color>
-    <color name="divider_color">#1FFFFFFF</color>
-    <color name="scrim_color">#4d000000</color>
     <color name="ripple">#90CAF9</color>
-    <color name="button_background_v16">#68EFAD</color>
-    <color name="button_background_v21">#68EFAD</color>
-    <color name="button_text_v16">#8A000000</color>
-    <color name="button_text_v21">#8A000000</color>
-    <color name="cardview_background">@color/cardview_dark_background</color>
     <color name="cardview_birthday">#EF5350</color>
 </resources>

@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Sincronización</string>
     <string name="action_settings">Configuración</string>
     <string name="action_delete">Eliminar</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Días desde su nacimiento</string>
     <string name="zodiac_sign">Signo del Zodiaco</string>
     <string name="season_picture">Foto de temporada</string>
-    <string name="calendar">Calendario</string>
     <string name="call">Llamar</string>
     <string name="chat">Chat</string>
     <string name="born_on_this_day">Nacidos en este día</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Entrada editada</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, los dispositivos Samsung limitan el número de alarmas que puedes registrar</string>
     <string name="channel_name">Cumpleaños</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Tono de la notificación</string>
-    <string name="ringtone_summary">Elige un tono para las notificaciones. Por defecto se usará el tono del dispositivo</string>
     <string name="silent">Ninguno</string>
     <string name="help">Ayuda</string>
     <string name="tap_here">Toca aquí si no quieres recibir notificaciones</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Pulsa aquí para importar los contactos de tu dispositivo (supports ISO 8601)</string>
     <string name="export_records">Exportar de registros (Beta)</string>
     <string name="export_records_summary">Crear el archivo XML con la copia de seguridad</string>
-    <string name="exporting_records">Exportando registros…</string>
     <string name="recover_records">Recuperar registros (Beta)</string>
     <string name="recover_records_summary">Seleccione el archivo XML con la copia de seguridad</string>
     <string name="recover_records_error">Incapaz de realizar la acción, por favor, instale el administrador de archivos</string>
     <string name="records_recovered">Registros recuperados</string>
     <!-- General -->
     <string name="general">General</string>
-    <string name="night_mode">Modo nocturno</string>
     <string name="start_page">Página de inicio</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Actual</item>
+        <item>Este año</item>
         <item>Futura</item>
     </string-array>
 
-    <string name="displayed_age_changes">Debes reiniciar la apliación para que los cambios surtan efecto</string>
-    <string name="restart_now">Reiniciar ahora</string>
     <string name="later">Después</string>
     <string name="share_app">Compartir app</string>
     <string name="share_text">Sueles olvidar felicitar a tus familiares, amigos o compañeros en su cumpleaños? ¡WhenWasIt te los recordará!\n\n</string>
@@ -2861,4 +2854,27 @@
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
     <string name="rate_app">Califícanos</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Tipo de aniversario</string>
+    <string name="contact_category">Categoría del contacto</string>
+    <string name="generic_message">Selecciona una aplicación para felicitar el cumpleaños</string>
+    <string name="friends">Amigos</string>
+    <string name="family">Familia</string>
+    <string name="automatic_contacts_import_title">Importación automática de contactos</string>
+    <string name="contacts_import_enabled_summary">Importar contactos automáticamente cada día</string>
+    <string name="add_contacts_recommendation">Aunque es posible añadir contactos manualmente, se recomienda añadir los cumpleaños en Google Contactos y activar la sincronización automática</string>
+    <string name="contacts_import_disabled_summary">Importación automática desactivada</string>
+    <string name="record_not_found">Este registro ya no existe</string>
+    <string name="backup_saved">Copia de seguridad guardada en %1$s</string>
+    <string name="backup_failed">Error al crear la copia de seguridad</string>
+    <string name="recover_failed">No se pudo leer el archivo de copia de seguridad</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Buscar</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Predeterminado del sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="privacy_choices">Opciones de privacidad</string>
 </resources>

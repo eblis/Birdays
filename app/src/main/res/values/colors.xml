@@ -20,32 +20,16 @@
     <color name="color_primary">#2196F3</color>
     <color name="color_primary_dark">#1976D2</color>
     <color name="color_accent">#43AF84</color>
-    <color name="accent_green_200">#68EFAD</color>
-    <color name="tab_color_main">@android:color/white</color>
-    <color name="tab_text_disabled">#BBDEFB</color>
-    <color name="primary_text">#DE000000</color>
-    <color name="secondary_text">#8A000000</color>
-    <color name="blue_to_green">#2196F3</color>
-    <color name="disabled">#61000000</color>
-    <color name="divider_color">#1F000000</color>
-    <color name="scrim_color">#4d000000</color>
     <color name="ripple">#90CAF9</color>
-    <color name="button_background_v16">#2196F3</color>
-    <color name="button_background_v21">@android:color/white</color>
-    <color name="button_text_v16">@android:color/white</color>
-    <color name="button_text_v21">#2196F3</color>
-    <color name="cardview_background">@color/cardview_light_background</color>
     <color name="cardview_birthday">#EF9A9A</color>
     <color name="cardview_tomorrow">#ffcc80</color>
     <color name="cardview_in_2_days">#eeddcc</color>
     <color name="cardview_in_3_days">#ffeedd</color>
-    <color name="red_alert">#EF5350</color>
     <color name="birthday_today">#ef5350</color>
     <color name="birthday_tomorrow">#ffd180</color>
     <color name="birthday_in_2_days">#cccc70</color>
     <color name="birthday_in_3_days">#99cc70</color>
     <color name="birthday_near">#69f0ae</color>
-
 
     <!-- age colors -->
     <color name="age1">#F06292</color>

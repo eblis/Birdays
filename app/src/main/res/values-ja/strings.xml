@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">同期</string>
     <string name="action_settings">設定</string>
     <string name="action_delete">削除</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">誕生からの日数</string>
     <string name="zodiac_sign">星座</string>
     <string name="season_picture">シーズンピクチャーズ</string>
-    <string name="calendar">カレンダー</string>
     <string name="call">コール</string>
     <string name="chat">チャット</string>
     <string name="born_on_this_day">この日に生まれる</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">編集済みのレコード</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException、Samsungデバイスは登録可能なアラームの数を制限します</string>
     <string name="channel_name">誕生日</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">通知音</string>
-    <string name="ringtone_summary">通知するサウンドを選択します。 デフォルトでは、デバイス設定のトーンが使用されます</string>
     <string name="silent">なし</string>
     <string name="help">助けて</string>
     <string name="tap_here">通知を受け取らない場合はここをタップしてください</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">デバイスから連絡先をインポートするにはここをクリック（ISO 8601をサポート）</string>
     <string name="export_records">レコードのエクスポート（ベータ版）</string>
     <string name="export_records_summary">バックアップを使用してXMLファイルを作成する</string>
-    <string name="exporting_records">レコードのエクスポート中…</string>
     <string name="recover_records">レコードの回復（ベータ版）</string>
     <string name="recover_records_summary">バックアップを含むXMLファイルを選択する</string>
     <string name="recover_records_error">アクションを実行できません。ファイルマネージャをインストールしてください。</string>
     <string name="records_recovered">記録が回復しました</string>
     <!-- General -->
     <string name="general">一般</string>
-    <string name="night_mode">ナイトモード</string>
     <string name="start_page">ホームページ</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>現在</item>
+        <item>今年</item>
         <item>未来</item>
     </string-array>
 
-    <string name="displayed_age_changes">これらの変更を有効にするには、アプリを再起動する必要があります</string>
-    <string name="restart_now">今すぐ再起動</string>
     <string name="later">後で</string>
     <string name="rate_app">アプリを評価</string>
     <string name="share_app">シェア</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">記念日の種類</string>
+    <string name="contact_category">連絡先のカテゴリ</string>
+    <string name="generic_message">お誕生日のお祝いを送るアプリを選択</string>
+    <string name="friends">友達</string>
+    <string name="family">家族</string>
+    <string name="automatic_contacts_import_title">連絡先の自動インポート</string>
+    <string name="contacts_import_enabled_summary">毎日連絡先を自動的にインポート</string>
+    <string name="add_contacts_recommendation">連絡先は手動でも追加できますが、Google コンタクトに誕生日を登録して自動同期を有効にすることをおすすめします</string>
+    <string name="contacts_import_disabled_summary">自動インポートは無効です</string>
+    <string name="record_not_found">この記録は存在しません</string>
+    <string name="backup_saved">バックアップを %1$s に保存しました</string>
+    <string name="backup_failed">バックアップに失敗しました</string>
+    <string name="recover_failed">バックアップファイルを読み込めませんでした</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">検索</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">システムのデフォルト</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="privacy_choices">プライバシーの選択</string>
 </resources>

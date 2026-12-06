@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Amtawi</string>
     <string name="action_settings">Iɣewwaṛen</string>
     <string name="action_delete">Kkes</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Ussan yezrin sieg umulli</string>
     <string name="zodiac_sign">Izamulen n uzudyak</string>
     <string name="season_picture">Tawlaft n tsemhuyt</string>
-    <string name="calendar">Awitay</string>
     <string name="call">Asiwel</string>
     <string name="chat">Asqerdec</string>
     <string name="born_on_this_day">Ilul am ass-a</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Akalas yettwaẓreg</string>
 
     <!-- Alarm -->
-    <string name="security_exception">Tasureft n tɣellist, ibenkan Samsung ttarran tilisa i umḍan n iṭenṭunen i tzemreḍ ad teskelseḍ</string>
     <string name="channel_name">Imulliyen</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Aṭenṭen n wulɣu</string>
-    <string name="ringtone_summary">Fren imesli i wulɣu. S wudem amezwer, imesli yettwasqedcen d win i d-iyekkan seg iɣewwaṛen n yibenk</string>
     <string name="silent">Ula yiwen</string>
     <string name="help">Tallelt</string>
     <string name="tap_here">Senned dagi ma yella ur d-rmiseḍ ara ilɣa</string>
@@ -143,23 +139,20 @@
     <string name="contacts_import_summary">Senned dagi akken ad ketreḍ inermisen seg yibenk-ik (imṣada akked ISO 8601)</string>
     <string name="export_records">Sifeḍ ikalasen (Beta)</string>
     <string name="export_records_summary">Rnu afaylu XML s uḥraz</string>
-    <string name="exporting_records">Asifeḍ n yikalasen…</string>
     <string name="recover_records">Err-d ikalasen (Beta)</string>
     <string name="recover_records_summary">Fren afaylu XML s uḥraz</string>
     <string name="recover_records_error">Ur izmir ara ad iseklem tigawt, ma ulac aɣilif sbedd amsefrak n yifuyla</string>
     <string name="records_recovered">Ikallasen uɣalen-d</string>
     <!-- General -->
     <string name="general">Amatu</string>
-    <string name="night_mode">Askar n yiḍ</string>
     <string name="displayed_age">Awtay yettwaseknen</string>
 
     <string-array name="displayed_age_entries">
         <item>Amiran</item>
+        <item>Aseggas-a</item>
         <item>Imal</item>
     </string-array>
 
-    <string name="displayed_age_changes">Yessefk ad talseḍ asenker n usnas i yibeddilen-agi akken ad ddun</string>
-    <string name="restart_now">Ales asenker tura</string>
     <string name="later">Ticki</string>
     <string name="rate_app">Rnu tazmilt i usnas</string>
     <string name="share_text">Tettuḍ ad tazned asebɣes i yiqriben-ik, imdukal-ik neɣ wid ukud txeddmeḍ deg umulli-nsen? WhenWasIt ad k-id-yemmekti ɣef timeɣriwin meqqren!\n\n</string>
@@ -193,4 +186,34 @@
     <string name="show_button">Sken</string>
     <string name="help_email_description">Ma tezga teṭenṭunt ur tetteddu ara, nermes-aɣ-d ar eblis102@gmail.com</string>
     <string name="send_email">Azen imayl</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Anaw n tmeɣra</string>
+    <string name="contact_category">Taggayt n unermis</string>
+    <string name="generic_message">Fren asnas akken ad tessaramed amulli ameggaz</string>
+    <string name="friends">Imeddukal</string>
+    <string name="family">Tawacult</string>
+    <string name="automatic_contacts_import_title">Aktar awurman n yinermisen</string>
+    <string name="contacts_import_enabled_summary">Kter inermisen s wudem awurman yal ass</string>
+    <string name="add_contacts_recommendation">Ɣas akken tzemreḍ ad ternuḍ inermisen s ufus, yelha ma ternuḍ talɣut n umulli deg Google Contacts yerna tremdeḍ amtawi awurman</string>
+    <string name="contacts_import_disabled_summary">Aktar awurman yensa</string>
+    <string name="record_not_found">Akalas-agi ulac-it</string>
+    <string name="backup_saved">Aḥraz yettwasekles deg %1$s</string>
+    <string name="backup_failed">Aḥraz ur yeddi ara</string>
+    <string name="recover_failed">Ur yezmir ara ad yeɣṛ afaylu n uḥraz</string>
+    <string name="start_page">Asebter n tazwara</string>
+    <string-array name="start_page_entries">
+        <item>Ayyur-agi</item>
+        <item>Meṛṛa</item>
+        <item>Ttwassnen</item>
+    </string-array>
+    <string name="share_app">Bḍu asnas</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Nadi</string>
+    <string name="theme">Asentel</string>
+    <string name="theme_system">Amezwer n unagraw</string>
+    <string name="theme_light">Aceɛlal</string>
+    <string name="theme_dark">Aberkan</string>
+    <string name="privacy_choices">Iɣewwaṛen n tbaḍnit</string>
 </resources>

@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Synchronisation</string>
     <string name="action_settings">Configuration</string>
     <string name="action_delete">Supprimer</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Jours depuis la naissance</string>
     <string name="zodiac_sign">Signe du zodiaque</string>
     <string name="season_picture">Illustration de la saison</string>
-    <string name="calendar">Calendrier</string>
     <string name="call">Appel</string>
     <string name="chat">Conversation</string>
     <string name="born_on_this_day">Personnes célèbres qui fêtent leur anniversaire ce jour là</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Modifications prises en compte</string>
 
     <!-- Alarm -->
-    <string name="security_exception">Impossible d\'enregistrer cette alarme, les appareils Samsung limitent le nombre d\'alarmes que vous pouvez enregistrer</string>
     <string name="channel_name">Anniversaires</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Sonnerie pour les notifications</string>
-    <string name="ringtone_summary">Choisissez une sonnerie pour les notifications. Par défaut, la sonnerie utilisée est celle choisie dans les réglages de votre téléphone.</string>
     <string name="silent">Aucune</string>
     <string name="help">Aide</string>
     <string name="tap_here">Cliquez ici si vous ne recevez pas les notifications</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Cliquez ici pour importer les contacts depuis votre appareil</string>
     <string name="export_records">Exporter vos enregistrements (Beta)</string>
     <string name="export_records_summary">Création du fichier XML de sauvegarde</string>
-    <string name="exporting_records">Exportation de vos enregistrements…</string>
     <string name="recover_records">Récupérer des enregistrements (Beta)</string>
     <string name="recover_records_summary">Choisissez le fichier XML de sauvegarde</string>
     <string name="recover_records_error">Impossible d\’effectuer l\’action, veuillez autoriser l\'accès au gestionnaire de fichiers.</string>
     <string name="records_recovered">Enregistrements récupérés</string>
     <!-- General -->
     <string name="general">Général</string>
-    <string name="night_mode">Mode nuit</string>
     <string name="start_page">Page de démarrage</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Actuel</item>
+        <item>Cette année</item>
         <item>Futur</item>
     </string-array>
 
-    <string name="displayed_age_changes">Vous devez redémarrer l\'application pour que ces modifications soient prises en compte</string>
-    <string name="restart_now">Redémarrer maintenant</string>
     <string name="later">Plus tard</string>
     <string name="rate_app">Donnez votre avis</string>
     <string name="share_app">Partager l\'application</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Type d\'anniversaire</string>
+    <string name="contact_category">Catégorie du contact</string>
+    <string name="generic_message">Choisissez une application pour souhaiter un joyeux anniversaire</string>
+    <string name="friends">Amis</string>
+    <string name="family">Famille</string>
+    <string name="automatic_contacts_import_title">Importation automatique des contacts</string>
+    <string name="contacts_import_enabled_summary">Importer automatiquement les contacts chaque jour</string>
+    <string name="add_contacts_recommendation">Bien qu\'il soit possible d\'ajouter des contacts manuellement, il est recommandé d\'ajouter les anniversaires dans Google Contacts et d\'activer la synchronisation automatique</string>
+    <string name="contacts_import_disabled_summary">Importation automatique désactivée</string>
+    <string name="record_not_found">Cet enregistrement n\'existe plus</string>
+    <string name="backup_saved">Sauvegarde enregistrée dans %1$s</string>
+    <string name="backup_failed">Échec de la sauvegarde</string>
+    <string name="recover_failed">Impossible de lire le fichier de sauvegarde</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Rechercher</string>
+    <string name="theme">Thème</string>
+    <string name="theme_system">Par défaut du système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="privacy_choices">Choix de confidentialité</string>
 </resources>

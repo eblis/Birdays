@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Synchronisation</string>
     <string name="action_settings">Einstellungen</string>
     <string name="action_delete">Löschen</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Tage seit der Geburt</string>
     <string name="zodiac_sign">Sternzeichen</string>
     <string name="season_picture">Jahreszeitenbild</string>
-    <string name="calendar">Kalender</string>
     <string name="call">Anruf</string>
     <string name="chat">Chat</string>
     <string name="born_on_this_day">An diesem Tag geboren</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Eintrag bearbeitet</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, Samsung-Geräte erlauben nur eine begrenzte Anzahl Alarme</string>
     <string name="channel_name">Geburtstage</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Benachrichtigungston</string>
-    <string name="ringtone_summary">Wählen Sie einen Benachrichtigungston. Standardmässig wird der Ton aus den Geräteeinstellungen verwendet</string>
     <string name="silent">Ohne</string>
     <string name="help">Hilfe</string>
     <string name="tap_here">Tippen Sie hier, wenn Sie keine Benachrichtigungen erhalten</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Hier tippen um Kontakte von Ihrem Gerät zu importieren (unterstützt ISO 8601)</string>
     <string name="export_records">Einträge exportieren (Beta)</string>
     <string name="export_records_summary">Mit Backup XML-File erstellen</string>
-    <string name="exporting_records">Einträge werden exportiert…</string>
     <string name="recover_records">Einträge wiederherstellen (Beta)</string>
     <string name="recover_records_summary">XML Backup-File auswählen</string>
     <string name="recover_records_error">Aktion kann nicht ausgeführt werden, bitte File-Manager installieren</string>
     <string name="records_recovered">Einträge wiederhergestellt</string>
     <!-- General -->
     <string name="general">Allgemein</string>
-    <string name="night_mode">Nachtmodus</string>
     <string name="start_page">Startseite</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Aktuell</item>
+        <item>Dieses Jahr</item>
         <item>Zukunft</item>
     </string-array>
 
-    <string name="displayed_age_changes">Sie müssen die App neu starten, damit diese Änderung wirksam wird</string>
-    <string name="restart_now">Jetzt neu starten</string>
     <string name="later">Später</string>
     <string name="rate_app">App bewerten</string>
     <string name="share_app">App teilen</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Art des Jahrestags</string>
+    <string name="contact_category">Kontaktkategorie</string>
+    <string name="generic_message">Programm zum Gratulieren auswählen</string>
+    <string name="friends">Freunde</string>
+    <string name="family">Familie</string>
+    <string name="automatic_contacts_import_title">Automatischer Kontaktimport</string>
+    <string name="contacts_import_enabled_summary">Kontakte täglich automatisch importieren</string>
+    <string name="add_contacts_recommendation">Kontakte können zwar manuell hinzugefügt werden, es wird jedoch empfohlen, die Geburtstage in Google Kontakte einzutragen und die automatische Synchronisierung zu aktivieren</string>
+    <string name="contacts_import_disabled_summary">Automatischer Import deaktiviert</string>
+    <string name="record_not_found">Dieser Eintrag existiert nicht mehr</string>
+    <string name="backup_saved">Sicherung gespeichert unter %1$s</string>
+    <string name="backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="recover_failed">Die Sicherungsdatei konnte nicht gelesen werden</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Suchen</string>
+    <string name="theme">Design</string>
+    <string name="theme_system">Systemstandard</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="privacy_choices">Datenschutzoptionen</string>
 </resources>

@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Szinkronizáció</string>
     <string name="action_settings">Beállítások</string>
     <string name="action_delete">Eltávolítás</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Születés óta eltelt napok száma</string>
     <string name="zodiac_sign">Csillagjegy</string>
     <string name="season_picture">Szezon kép</string>
-    <string name="calendar">Naptár</string>
     <string name="call">Hívás</string>
     <string name="chat">Csevegés</string>
     <string name="born_on_this_day">Ezen a napon született</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Rekord szerkesztése</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, a Samsung készülékek korlátozzák a regisztrálható riasztások számát</string>
     <string name="channel_name">Születésnap</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Értesítés hangja</string>
-    <string name="ringtone_summary">Válasszon hangot az értesítéshez. Alapértelmezés szerint az eszköz beállításainál használt hang</string>
     <string name="silent">Egyik sem</string>
     <string name="help">Segítség</string>
     <string name="tap_here">Érintse meg ide, ha nem kap értesítést</string>
@@ -143,14 +139,12 @@
     <string name="contacts_import_summary">Érintse meg ide a névjegyek importálásá a készülékről (támogatja az ISO 8601-et)</string>
     <string name="export_records">Rekordok exportálása (Béta)</string>
     <string name="export_records_summary">Hozzon létre biztonsági másolatot tartalmazó XML fájlt</string>
-    <string name="exporting_records">Rekordok exportálása…</string>
     <string name="recover_records">Rekordok helyreállítása (Béta)</string>
     <string name="recover_records_summary">Válassza ki a biztonsági mentést tartalmazó XML-fájlt</string>
     <string name="recover_records_error">Nem sikerült végrehajtani a műveletet, telepítse a fájlkezelőt</string>
     <string name="records_recovered">Rekordok helyreállítva</string>
     <!-- General -->
     <string name="general">Általános</string>
-    <string name="night_mode">Éjszakai üzemmód</string>
     <string name="start_page">Kezdőlap</string>
 
     <string-array name="start_page_entries">
@@ -163,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Aktuális</item>
+        <item>Idén</item>
         <item>Jövőbeli</item>
     </string-array>
 
-    <string name="displayed_age_changes">Újra kell indítania az alkalmazást, hogy ezek a módosítások életbe lépjenek</string>
-    <string name="restart_now">Újraindítás most</string>
     <string name="later">Később</string>
     <string name="rate_app">Alkalmazás értékelése</string>
     <string name="share_app">Megosztás</string>
@@ -2861,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Évforduló típusa</string>
+    <string name="contact_category">Névjegy kategóriája</string>
+    <string name="generic_message">Válassz alkalmazást a születésnapi jókívánsághoz</string>
+    <string name="friends">Barátok</string>
+    <string name="family">Család</string>
+    <string name="automatic_contacts_import_title">Névjegyek automatikus importálása</string>
+    <string name="contacts_import_enabled_summary">Névjegyek automatikus importálása naponta</string>
+    <string name="add_contacts_recommendation">Bár a névjegyek kézzel is hozzáadhatók, ajánlott a születésnapokat a Google Névjegyekben megadni és bekapcsolni az automatikus szinkronizálást</string>
+    <string name="contacts_import_disabled_summary">Automatikus importálás kikapcsolva</string>
+    <string name="record_not_found">Ez a bejegyzés már nem létezik</string>
+    <string name="backup_saved">Biztonsági mentés mentve ide: %1$s</string>
+    <string name="backup_failed">A biztonsági mentés sikertelen</string>
+    <string name="recover_failed">Nem sikerült beolvasni a biztonsági mentés fájlját</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Keresés</string>
+    <string name="theme">Téma</string>
+    <string name="theme_system">Rendszer alapértelmezése</string>
+    <string name="theme_light">Világos</string>
+    <string name="theme_dark">Sötét</string>
+    <string name="privacy_choices">Adatvédelmi beállítások</string>
 </resources>
