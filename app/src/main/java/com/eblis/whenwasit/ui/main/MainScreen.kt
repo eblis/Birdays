@@ -79,6 +79,7 @@ import com.eblis.whenwasit.ui.components.ContactAvatar
 import com.eblis.whenwasit.ui.components.contentColorOn
 import com.eblis.whenwasit.ui.components.daysLeftColor
 import com.eblis.whenwasit.ui.format.DateFormats
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -196,9 +197,18 @@ fun MainScreen(
     }
 }
 
-/** Shows the "deleted" snackbar; Undo restores the person, otherwise it's deleted for good. */
+/**
+ * Shows the "deleted" snackbar; Undo restores the person, otherwise it's deleted for good.
+ * Leaving the screen cancels the snackbar; that counts as no Undo too.
+ */
 suspend fun SnackbarHostState.showDeleted(message: String, undo: String, onUndo: () -> Unit, onConfirm: () -> Unit) {
-    when (showSnackbar(message, actionLabel = undo, withDismissAction = false)) {
+    val result = try {
+        showSnackbar(message, actionLabel = undo, withDismissAction = false)
+    } catch (cancelled: CancellationException) {
+        onConfirm()
+        throw cancelled
+    }
+    when (result) {
         SnackbarResult.ActionPerformed -> onUndo()
         SnackbarResult.Dismissed -> onConfirm()
     }

@@ -47,6 +47,9 @@ class LegacyMigration(from: Int, private val defaultLabel: String) : Migration(f
             while (cursor.moveToNext()) existing += cursor.getString(nameIndex)
         }
 
+        // highest id ever used; ids of deleted records must not be given out again
+        val lastId = if (existing.isEmpty()) 0L else lastAutoIncrementId(db)
+
         db.execSQL("DROP TABLE IF EXISTS `famous`")
         db.execSQL(CREATE_PERSONS.replace("`persons`", "`persons_new`"))
 
@@ -74,6 +77,22 @@ class LegacyMigration(from: Int, private val defaultLabel: String) : Migration(f
             db.execSQL("DROP TABLE `persons`")
         }
         db.execSQL("ALTER TABLE `persons_new` RENAME TO `persons`")
+        if (lastId > 0) restoreAutoIncrementId(db, lastId)
+    }
+
+    private fun lastAutoIncrementId(db: SupportSQLiteDatabase): Long {
+        val hasSequence = db.query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='sqlite_sequence'").use { it.moveToFirst() }
+        if (!hasSequence) return 0
+        return db.query("SELECT seq FROM sqlite_sequence WHERE name='persons'").use { if (it.moveToFirst()) it.getLong(0) else 0 }
+    }
+
+    /** Copying rows only records the highest copied id; put back the old, possibly higher, value. */
+    private fun restoreAutoIncrementId(db: SupportSQLiteDatabase, lastId: Long) {
+        val current = db.query("SELECT seq FROM sqlite_sequence WHERE name='persons'").use { if (it.moveToFirst()) it.getLong(0) else null }
+        when {
+            current == null -> db.execSQL("INSERT INTO sqlite_sequence (name, seq) VALUES ('persons', $lastId)")
+            current < lastId -> db.execSQL("UPDATE sqlite_sequence SET seq = $lastId WHERE name='persons'")
+        }
     }
 
     private fun sqlString(value: String) = "'" + value.replace("'", "''") + "'"

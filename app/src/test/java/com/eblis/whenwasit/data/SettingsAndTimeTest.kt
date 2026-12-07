@@ -3,10 +3,13 @@ package com.eblis.whenwasit.data
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import com.eblis.whenwasit.data.model.DisplayedAge
 import com.eblis.whenwasit.data.settings.AppSettings
+import com.eblis.whenwasit.data.settings.LegacyNotificationTimeMigration
 import com.eblis.whenwasit.data.settings.StartPage
 import com.eblis.whenwasit.data.settings.ThemeMode
 import com.eblis.whenwasit.utils.NotificationTime
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -40,6 +43,31 @@ class NotificationTimeTest {
 
 /** Values as earlier versions stored them in SharedPreferences (copied to DataStore unchanged). */
 class AppSettingsMappingTest {
+
+    @Test
+    fun legacyNotificationTimeIsConvertedOnceInTheUpgradeTimezone() = runBlocking {
+        val original = TimeZone.getDefault()
+        try {
+            // 10:00 UTC stored by an old version, upgraded while in GMT+3
+            TimeZone.setDefault(TimeZone.getTimeZone("GMT+03:00"))
+            val legacy = mutablePreferencesOf(AppSettings.NOTIFICATION_TIME to 645703200000L)
+            assertTrue(LegacyNotificationTimeMigration.shouldMigrate(legacy))
+            val migrated = LegacyNotificationTimeMigration.migrate(legacy)
+            assertFalse(LegacyNotificationTimeMigration.shouldMigrate(migrated))
+
+            // later the user travels: the time stays 13:00
+            TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+            assertEquals(13 * 60, AppSettings.toSettings(migrated).notificationMinutes)
+        } finally {
+            TimeZone.setDefault(original)
+        }
+    }
+
+    @Test
+    fun notificationTimeInMinutesIsNotMigrated() = runBlocking {
+        assertFalse(LegacyNotificationTimeMigration.shouldMigrate(mutablePreferencesOf(AppSettings.NOTIFICATION_TIME to 600L)))
+        assertFalse(LegacyNotificationTimeMigration.shouldMigrate(mutablePreferencesOf()))
+    }
 
     @Test
     fun defaultsWhenNothingIsStored() {

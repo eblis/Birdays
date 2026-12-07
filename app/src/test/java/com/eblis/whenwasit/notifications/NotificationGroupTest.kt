@@ -50,4 +50,11 @@ class NotificationGroupTest {
         assertEquals(1, posted.size)
         assertEquals(null, posted.single().group)
     }
+
+    @Test
+    fun nothingWhenNotificationsAreTurnedOff() {
+        BirthdayNotifier(app).notifyDue(listOf(person(1, "Ana")), Settings(ringtone = "", notificationsEnabled = false), today)
+
+        assertEquals(0, shadowOf(manager).allNotifications.size)
+    }
 }

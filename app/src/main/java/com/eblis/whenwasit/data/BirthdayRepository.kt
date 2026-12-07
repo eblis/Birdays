@@ -5,6 +5,8 @@ import com.eblis.whenwasit.data.db.PersonEntity
 import com.eblis.whenwasit.data.model.Person
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Single source of truth for birthdays and anniversaries.
@@ -17,6 +19,9 @@ class BirthdayRepository(
     private val defaultLabel: String,
     private val onChanged: () -> Unit = {},
 ) {
+    /** Merges read, compare and write; one at a time, so overlapping imports or restores can't add duplicates. */
+    private val mergeLock = Mutex()
+
     val persons: Flow<List<Person>> = dao.observeAll().map { rows -> rows.mapNotNull { it.toPerson(defaultLabel) } }
 
     val categories: Flow<List<String>> = dao.observeCategories()
@@ -46,7 +51,7 @@ class BirthdayRepository(
     }
 
     /** Adds the persons that aren't already saved (see [Person.isSameAnniversaryAs]); returns how many. */
-    suspend fun addMissing(candidates: List<Person>): Int {
+    suspend fun addMissing(candidates: List<Person>): Int = mergeLock.withLock {
         val known = all().toMutableList()
         var added = 0
         for (candidate in candidates) {
@@ -57,23 +62,25 @@ class BirthdayRepository(
             }
         }
         if (added > 0) onChanged()
-        return added
+        added
     }
 
     /**
      * Adds contacts that aren't saved yet and refreshes the details of those that are,
      * keeping the record id, creation time and the category the user chose.
      */
-    suspend fun mergeContacts(contacts: List<Person>): MergeResult {
+    suspend fun mergeContacts(contacts: List<Person>): MergeResult = mergeLock.withLock {
         val known = all().toMutableList()
         val added = mutableListOf<Person>()
         var updated = 0
         for (contact in contacts) {
             val existing = known.firstOrNull { it.isSameAnniversaryAs(contact) }
             if (existing == null) {
-                known += contact
                 val id = dao.insert(PersonEntity.from(contact.copy(id = Person.NEW_ID)))
-                added += contact.copy(id = id)
+                val saved = contact.copy(id = id)
+                // with its id, so a later match in this list updates the saved record
+                known += saved
+                added += saved
             } else {
                 val merged = contact.copy(
                     id = existing.id,
@@ -82,12 +89,13 @@ class BirthdayRepository(
                 )
                 if (merged != existing) {
                     dao.update(PersonEntity.from(merged))
+                    known[known.indexOf(existing)] = merged
                     updated++
                 }
             }
         }
         if (added.size + updated > 0) onChanged()
-        return MergeResult(added, updated)
+        MergeResult(added, updated)
     }
 
     /** @property addedPersons newly saved persons, with their record ids */

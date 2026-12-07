@@ -21,8 +21,9 @@ import java.time.LocalDate
 /** Posts one notification per person whose anniversary is today or at a chosen reminder offset. */
 class BirthdayNotifier(private val context: Context) {
 
+    /** Every notification goes through here, so the Notifications setting is checked here. */
     fun notifyDue(persons: List<Person>, settings: Settings, today: LocalDate = LocalDate.now()) {
-        if (!canNotify()) return
+        if (!settings.notificationsEnabled || !canNotify()) return
         ensureChannel()
         val due = due(persons, settings.additionalReminderDays, today)
         val grouped = due.size > 1

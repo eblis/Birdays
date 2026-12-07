@@ -29,6 +29,14 @@ class AlarmSchedulerTest {
         val now = ZonedDateTime.of(2026, 12, 6, 12, 0, 0, 0, zone)
         assertEquals(ZonedDateTime.of(2026, 12, 7, 10, 0, 0, 0, zone), AlarmScheduler.nextTrigger(now, ten, LocalDate.of(2026, 12, 6)))
     }
+
+    @Test
+    fun tomorrowWhenAlreadyRanTodayAndTimeMovedLater() {
+        // ran at 10:00, then at noon the user picks 14:00: no second check today
+        val now = ZonedDateTime.of(2026, 12, 6, 12, 0, 0, 0, zone)
+        val two = 14 * 60
+        assertEquals(ZonedDateTime.of(2026, 12, 7, 14, 0, 0, 0, zone), AlarmScheduler.nextTrigger(now, two, LocalDate.of(2026, 12, 6)))
+    }
 }
 
 class BirthdayNotifierTest {

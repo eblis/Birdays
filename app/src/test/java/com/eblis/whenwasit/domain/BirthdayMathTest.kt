@@ -63,6 +63,22 @@ class BirthdayMathTest {
     }
 
     @Test
+    fun leapDayBirthdayAgesOnFeb28InNonLeapYears() {
+        val born = date(2000, 2, 29)
+        val feb27 = date(2027, 2, 27)
+        val feb28 = date(2027, 2, 28)
+        assertEquals(26, BirthdayMath.age(born, DisplayedAge.CURRENT, feb27))
+        assertEquals(27, BirthdayMath.age(born, DisplayedAge.FUTURE, feb27))
+        assertEquals(0, BirthdayMath.daysUntilNext(born, feb28))
+        assertEquals(27, BirthdayMath.age(born, DisplayedAge.CURRENT, feb28))
+        assertEquals(28, BirthdayMath.age(born, DisplayedAge.FUTURE, feb28))
+        assertEquals(27, BirthdayMath.age(born, DisplayedAge.CURRENT, date(2027, 3, 1)))
+        // leap year: Feb 29 itself
+        assertEquals(27, BirthdayMath.age(born, DisplayedAge.CURRENT, date(2028, 2, 28)))
+        assertEquals(28, BirthdayMath.age(born, DisplayedAge.CURRENT, date(2028, 2, 29)))
+    }
+
+    @Test
     fun passedThisYear() {
         val today = date(2026, 6, 18)
         assertTrue(BirthdayMath.isPassedThisYear(date(1990, 6, 17), today))

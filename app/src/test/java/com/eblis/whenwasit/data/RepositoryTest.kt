@@ -6,6 +6,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eblis.whenwasit.data.db.AppDatabase
 import com.eblis.whenwasit.data.model.Person
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -53,6 +56,27 @@ class RepositoryTest {
         val added = repository.addMissing(listOf(person("ANA"), person("Ion"), person("Ion")))
         assertEquals(1, added)
         assertEquals(setOf("Ana", "Ion"), repository.all().map { it.name }.toSet())
+    }
+
+    @Test
+    fun mergeContactsUpdatesARecordAddedEarlierInTheSameList() = runBlocking {
+        val result = repository.mergeContacts(listOf(person("Ana").copy(phoneNumber = "1"), person("ana").copy(phoneNumber = "2")))
+        assertEquals(1, result.added)
+        assertEquals(1, result.updated)
+        val saved = repository.all().single()
+        assertEquals(result.addedPersons.single().id, saved.id)
+        assertEquals("2", saved.phoneNumber)
+    }
+
+    @Test
+    fun overlappingImportsDoNotAddDuplicates() = runBlocking {
+        val contacts = (1..50).map { person("Person $it") }
+        listOf(
+            async(Dispatchers.Default) { repository.mergeContacts(contacts) },
+            async(Dispatchers.Default) { repository.addMissing(contacts) },
+            async(Dispatchers.Default) { repository.mergeContacts(contacts) },
+        ).awaitAll()
+        assertEquals(50, repository.all().size)
     }
 
     @Test

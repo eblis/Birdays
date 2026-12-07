@@ -1,6 +1,7 @@
 package com.eblis.whenwasit.data.settings
 
 import android.content.Context
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.SharedPreferencesMigration
 import androidx.datastore.preferences.core.MutablePreferences
@@ -51,9 +52,33 @@ data class Settings(
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
-    // Copies everything from the old default SharedPreferences on first use (same keys and types).
-    produceMigrations = { context -> listOf(SharedPreferencesMigration(context, context.packageName + "_preferences")) },
+    // Copies everything from the old default SharedPreferences on first use (same keys and types),
+    // then turns the old notification time format into minutes.
+    produceMigrations = { context ->
+        listOf(SharedPreferencesMigration(context, context.packageName + "_preferences"), LegacyNotificationTimeMigration)
+    },
 )
+
+/**
+ * Older versions stored the notification time as a full timestamp. Converts it once, in the
+ * timezone of the upgrade, to minutes after midnight; after that the time doesn't change when the
+ * device's timezone does.
+ */
+internal object LegacyNotificationTimeMigration : DataMigration<Preferences> {
+    private fun legacyValue(prefs: Preferences): Long? =
+        prefs[AppSettings.NOTIFICATION_TIME]?.takeIf { it !in 0 until 24 * 60 }
+
+    override suspend fun shouldMigrate(currentData: Preferences) = legacyValue(currentData) != null
+
+    override suspend fun migrate(currentData: Preferences): Preferences {
+        val legacy = legacyValue(currentData) ?: return currentData
+        return currentData.toMutablePreferences().apply {
+            this[AppSettings.NOTIFICATION_TIME] = NotificationTime.fromStoredValue(legacy, TimeZone.getDefault()).toLong()
+        }.toPreferences()
+    }
+
+    override suspend fun cleanUp() = Unit
+}
 
 /**
  * Typed access to settings. Keys are the ones the old preference screens used.
@@ -108,7 +133,7 @@ class AppSettings(private val dataStore: DataStore<Preferences>) {
             val defaults = Settings()
             return Settings(
                 notificationsEnabled = prefs[NOTIFICATIONS] ?: defaults.notificationsEnabled,
-                // older versions stored a full timestamp; values below one day are minutes
+                // older versions stored a full timestamp; normally converted by LegacyNotificationTimeMigration
                 notificationMinutes = prefs[NOTIFICATION_TIME]
                     ?.let { NotificationTime.fromStoredValue(it, TimeZone.getDefault()) }
                     ?: defaults.notificationMinutes,

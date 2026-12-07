@@ -50,15 +50,16 @@ class AlarmScheduler(private val context: Context) {
         private const val REQUEST_CODE = 9991
 
         /**
-         * Today at the notification time. If that time has passed: right away when today's check
-         * hasn't run yet (e.g. the phone was off), otherwise tomorrow.
+         * Tomorrow when today's check already ran (even if the time was changed to later today, or
+         * the clock moved back), so dismissed notifications don't come back. Otherwise today at the
+         * notification time, or right away if that time has passed (e.g. the phone was off).
          */
         fun nextTrigger(now: ZonedDateTime, minutes: Int, lastRun: LocalDate?): ZonedDateTime {
             val today = now.toLocalDate()
             val atTime = today.atTime(NotificationTime.hour(minutes), NotificationTime.minute(minutes)).atZone(now.zone)
             return when {
-                atTime.isAfter(now) -> atTime
                 lastRun == today -> today.plusDays(1).atTime(atTime.toLocalTime()).atZone(now.zone)
+                atTime.isAfter(now) -> atTime
                 else -> now
             }
         }

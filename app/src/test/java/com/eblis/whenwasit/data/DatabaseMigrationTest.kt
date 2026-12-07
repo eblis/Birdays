@@ -5,6 +5,8 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eblis.whenwasit.data.db.AppDatabase
+import com.eblis.whenwasit.data.db.PersonEntity
+import com.eblis.whenwasit.data.model.Person
 import com.eblis.whenwasit.data.db.toEpochMillisUtc
 import com.eblis.whenwasit.data.model.AnniversaryType
 import kotlinx.coroutines.runBlocking
@@ -110,6 +112,28 @@ class DatabaseMigrationTest {
         }
         assertEquals(listOf(41L, 57L), open().personDao().getAll().map { it.id }.sorted())
     }
+
+    @Test
+    fun doesNotReuseIdsOfDeletedRecords() = runBlocking {
+        legacyDatabase(6) {
+            execSQL("INSERT INTO persons (_id, name, date, is_year_known, time_stamp) VALUES (41, 'A', $date, 0, 1)")
+            execSQL("INSERT INTO persons (_id, name, date, is_year_known, time_stamp) VALUES (57, 'B', $date, 0, 1)")
+            execSQL("DELETE FROM persons WHERE _id = 57")
+        }
+        assertEquals(58L, open().personDao().insert(newPerson()))
+    }
+
+    @Test
+    fun doesNotReuseIdsWhenAllRecordsWereDeleted() = runBlocking {
+        legacyDatabase(6) {
+            execSQL("INSERT INTO persons (_id, name, date, is_year_known, time_stamp) VALUES (12, 'A', $date, 0, 1)")
+            execSQL("DELETE FROM persons")
+        }
+        assertEquals(13L, open().personDao().insert(newPerson()))
+    }
+
+    private fun newPerson() =
+        PersonEntity.from(Person(name = "New", date = LocalDate.of(2000, 1, 1), anniversaryLabel = "Birthday"))
 
     @Test
     fun freshInstall() = runBlocking {

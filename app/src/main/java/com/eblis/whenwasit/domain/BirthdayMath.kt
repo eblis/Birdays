@@ -6,7 +6,6 @@ import com.eblis.whenwasit.R
 import com.eblis.whenwasit.data.model.DisplayedAge
 import java.time.LocalDate
 import java.time.MonthDay
-import java.time.Period
 import java.time.temporal.ChronoUnit
 
 /**
@@ -28,9 +27,15 @@ object BirthdayMath {
     }
 
     fun age(date: LocalDate, mode: DisplayedAge, today: LocalDate = LocalDate.now()): Int = when (mode) {
-        DisplayedAge.CURRENT -> Period.between(date, today).years
+        DisplayedAge.CURRENT -> ageOn(date, today)
         DisplayedAge.TURNING -> today.year - date.year
-        DisplayedAge.FUTURE -> Period.between(date, today.plusYears(1)).years
+        DisplayedAge.FUTURE -> ageOn(date, today) + 1
+    }
+
+    /** Completed years on [day]; a Feb 29 birthday counts as Feb 28 in non-leap years, like [nextOccurrence]. */
+    private fun ageOn(date: LocalDate, day: LocalDate): Int {
+        val years = day.year - date.year
+        return if (date.withYear(day.year).isAfter(day)) years - 1 else years
     }
 
     fun daysSince(date: LocalDate, today: LocalDate = LocalDate.now()): Long =
