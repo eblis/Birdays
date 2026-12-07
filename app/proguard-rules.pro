@@ -14,10 +14,10 @@
 # limitations under the License.
 #
 
+# Keep file names and line numbers so crash reports (Crashlytics) point at the right code.
+# Libraries (Firebase, AdMob, Room, WorkManager, Compose, serialization) ship their own rules.
 -keepattributes SourceFile,LineNumberTable
--keep class com.crashlytics.** { *; }
--dontwarn com.crashlytics.**
--dontwarn com.google.android.gms.**
--dontwarn com.google.ads.**
--dontwarn org.joda.time.**
--keep public class * extends android.support.*.preference.Preference
+-renamesourcefileattribute SourceFile
+
+# Annotation referenced by Play In-App Review's Kotlin extensions but not shipped; only used at compile time.
+-dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite

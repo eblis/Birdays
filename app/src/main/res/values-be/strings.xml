@@ -17,193 +17,184 @@
 -->
 
 <resources>
-    <string name="build_version">Версия сборки</string>
+    <string name="build_version">Версія зборкі</string>
 
     <!-- MainActivity -->
-    <string name="loading_contacts">Загрузка контактов…</string>
-    <string name="contacts_uploaded">Контакты загружены</string>
-    <string name="loading_contacts_error">Невозможно импортировать контакты, нестандартный формат даты</string>
-    <string name="permission_required">Разрешение необходимо для загрузки из справочника контактов</string>
-    <string name="snackbar_allow_text">Разрешить</string>
-    <string name="all">Все</string>
-    <string name="famous">Известные</string>
-    <string name="age">Возраст:\u0020</string>
-    <string name="happy_birthday">С Днем Рождения!</string>
-    <string name="web_search_error">Не удалось выполнить действие, пожалуйста, установите веб-браузер</string>
-    <string name="delete_record_text">Вы действительно хотите удалить эту запись:\u0020</string>
-    <string name="record_deleted">Запись удалена</string>
-    <string name="undo">Отмена</string>
+    <string name="loading_contacts">Загрузка кантактаў…</string>
+    <string name="contacts_uploaded">Кантакты імпартаваныя</string>
+    <string name="loading_contacts_error">Немагчыма імпартаваць кантакты, нестандартны фармат даты</string>
+    <string name="permission_required">Для імпарту кантактаў патрэбны дазвол</string>
+    <string name="snackbar_allow_text">Дазволіць</string>
+    <string name="all">Усе</string>
+    <string name="famous">Вядомыя</string>
+    <string name="age">Цяперашні ўзрост:\u0020</string>
+    <string name="happy_birthday">З днём нараджэння!</string>
+    <string name="web_search_error">Немагчыма выканаць дзеянне, усталюйце вэб-браўзер</string>
+    <string name="delete_record_text">Вы ўпэўнены, што хочаце выдаліць гэты запіс:\u0020</string>
+    <string name="record_deleted">Запіс выдалены</string>
+    <string name="undo">Адмяніць</string>
 
     <string-array name="months">
-        <item>Январь</item>
-        <item>Февраль</item>
-        <item>Март</item>
-        <item>Апрель</item>
-        <item>Май</item>
-        <item>Июнь</item>
-        <item>Июль</item>
-        <item>Август</item>
-        <item>Сентябрь</item>
-        <item>Октябрь</item>
-        <item>Ноябрь</item>
-        <item>Декабрь</item>
+        <item>Студзень</item>
+        <item>Люты</item>
+        <item>Сакавік</item>
+        <item>Красавік</item>
+        <item>Травень</item>
+        <item>Чэрвень</item>
+        <item>Ліпень</item>
+        <item>Жнівень</item>
+        <item>Верасень</item>
+        <item>Кастрычнік</item>
+        <item>Лістапад</item>
+        <item>Снежань</item>
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Синхронизация</string>
-    <string name="action_settings">Настройки</string>
-    <string name="action_delete">Удалить</string>
+    <string name="action_settings">Налады</string>
+    <string name="action_delete">Выдаліць</string>
 
     <!-- NewPersonDialogFragment -->
-    <string name="new_record">Новая запись</string>
-    <string name="add_from_contacts">Добавить из контактов</string>
-    <string name="open_contacts_error">Это действие выполнить невозможно из-за особенностей устройства</string>
-    <string name="name">Имя</string>
-    <string name="error_hint">Пожалуйста, введите имя</string>
-    <string name="phone_number">Номер телефона</string>
-    <string name="pick_date">Выберите дату</string>
-    <string name="wrong_date">Неверная дата</string>
-    <string name="year_unknown">Я не знаю год рождения</string>
-    <string name="cancel_button">Отмена</string>
-    <string name="record_added">Запись добавлена</string>
+    <string name="new_record">Новы запіс</string>
+    <string name="add_from_contacts">Дадаць з кантактаў</string>
+    <string name="open_contacts_error">Немагчыма выканаць дзеянне з-за асаблівасцей прылады</string>
+    <string name="name">Імя</string>
+    <string name="error_hint">Увядзіце імя</string>
+    <string name="phone_number">Нумар тэлефона</string>
+    <string name="pick_date">Выберыце дату</string>
+    <string name="wrong_date">Няправільная дата</string>
+    <string name="year_unknown">Я не ведаю года</string>
+    <string name="cancel_button">Скасаваць</string>
+    <string name="record_added">Запіс дададзены</string>
 
     <!-- DetailActivity -->
-    <string name="birthday">День рождения</string>
-    <string name="days_left">Дней осталось</string>
-    <string name="today">Сегодня</string>
-    <string name="days_since_birth">Дней с момента рождения</string>
-    <string name="zodiac_sign">Знак зодиака</string>
-    <string name="season_picture">Сезонное изображение</string>
-    <string name="calendar">Календарь</string>
-    <string name="call">Позвонить</string>
-    <string name="chat">Написать</string>
-    <string name="born_on_this_day">В этот день родились</string>
+    <string name="birthday">Дзень нараджэння</string>
+    <string name="days_left">Дзён да наступнай падзеі</string>
+    <string name="today">Сёння</string>
+    <string name="days_since_birth">Дзён з пачатку падзеі</string>
+    <string name="zodiac_sign">Знак задыяка</string>
+    <string name="season_picture">Малюнак пары года</string>
+    <string name="call">Патэлефанаваць</string>
+    <string name="chat">Паведамленне</string>
+    <string name="born_on_this_day">Нарадзіліся ў гэты дзень</string>
 
     <!-- EditActivity -->
-    <string name="editing_label">Редактирование</string>
-    <string name="record_edited">Запись отредактирована</string>
+    <string name="editing_label">Рэдагаванне</string>
+    <string name="record_edited">Запіс зменены</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, на устройствах Samsung установлено ограничение в 500 отложенных уведомлений</string>
-    <string name="channel_name">Дни рождения</string>
+    <string name="channel_name">Дні нараджэння</string>
 
     <!-- Zodiac signs -->
-    <string name="aries">Овен</string>
-    <string name="taurus">Телец</string>
-    <string name="gemini">Близнецы</string>
+    <string name="aries">Авен</string>
+    <string name="taurus">Цялец</string>
+    <string name="gemini">Блізняты</string>
     <string name="cancer">Рак</string>
-    <string name="leo">Лев</string>
-    <string name="virgo">Дева</string>
-    <string name="libra">Весы</string>
-    <string name="scorpio">Скорпион</string>
-    <string name="sagittarius">Стрелец</string>
-    <string name="capricorn">Козерог</string>
-    <string name="aquarius">Водолей</string>
+    <string name="leo">Леў</string>
+    <string name="virgo">Дзева</string>
+    <string name="libra">Шалі</string>
+    <string name="scorpio">Скарпіён</string>
+    <string name="sagittarius">Стралец</string>
+    <string name="capricorn">Казярог</string>
+    <string name="aquarius">Вадаліў</string>
     <string name="pisces">Рыбы</string>
 
     <!-- SettingsActivity -->
-    <string name="optimization_enabled">Включена оптимизация!</string>
-    <string name="optimization_description">\nНачиная с версии 6.0, Android ввел режим энергосбережения Doze, который управляет поведением приложений, ограничивая фоновые процессы.\n\nЧтобы приложение работало корректно, выключите оптимизацию для WhenWasIt.</string>
-    <string name="do_not_show_again">Больше не показывать</string>
-    <string name="disable_button">Выключить</string>
+    <string name="optimization_enabled">Аптымізацыя ўключана!</string>
+    <string name="optimization_description">\nПачынаючы з версіі 6.0, Android мае рэжым энергазберажэння Doze, які адкладае фонавую працу праграм.\n\nКаб праграма працавала правільна, адключыце аптымізацыю для WhenWasIt.</string>
+    <string name="do_not_show_again">Больш не паказваць</string>
+    <string name="disable_button">Адключыць</string>
     <!-- Notifications -->
-    <string name="notifications">Уведомления</string>
-    <string name="allow_notification">Разрешить приложению присылать уведомления о предстоящих днях рождения</string>
-    <string name="notifications_time">Время уведомления</string>
-    <string name="additional_notification">Дополнительное уведомление</string>
-    <string name="never">Никогда</string>
+    <string name="notifications">Апавяшчэнні</string>
+    <string name="allow_notification">Дазволіць праграме адпраўляць апавяшчэнні пра хуткія дні нараджэння</string>
+    <string name="notifications_time">Час апавяшчэння</string>
+    <string name="additional_notification">Дадатковыя апавяшчэнні</string>
+    <string name="never">Ніколі</string>
 
     <string-array name="additional_notification_entries">
-        <item>За 1 день</item>
-        <item>За 2 дня</item>
-        <item>За 3 дня</item>
-        <item>За неделю</item>
-        <item>За 2 недели</item>
-        <item>За 4 недели</item>
+        <item>За 1 дзень</item>
+        <item>За 2 дні</item>
+        <item>За 3 дні</item>
+        <item>За 1 тыдзень</item>
+        <item>За 2 тыдні</item>
+        <item>За 4 тыдні</item>
     </string-array>
 
     <string-array name="additional_notification_delay">
-        <item>Сегодня</item>
-        <item>Завтра</item>
-        <item>Послезавтра</item>
-        <item>Через 3 дня</item>
-        <item>Через неделю</item>
-        <item>Через 2 недели</item>
-        <item>Через 4 недели</item>
+        <item>Сёння</item>
+        <item>Заўтра</item>
+        <item>Праз 2 дні</item>
+        <item>Праз 3 дні</item>
+        <item>Праз тыдзень</item>
+        <item>Праз 2 тыдні</item>
+        <item>Праз 4 тыдні</item>
     </string-array>
 
-    <string name="notification_tone">Звук уведомления</string>
-    <string name="ringtone_summary">Выберите звук уведомления. По умолчанию используется звук из настроек устройства</string>
-    <string name="silent">Без звука</string>
-    <string name="help">Помощь</string>
-    <string name="tap_here">Нажмите здесь, если Вам не приходят уведомления</string>
+    <string name="notification_tone">Гук апавяшчэння</string>
+    <string name="silent">Няма</string>
+    <string name="help">Даведка</string>
+    <string name="tap_here">Націсніце тут, калі не атрымліваеце апавяшчэнні</string>
     <!-- Synchronization and backup -->
-    <string name="sync_and_backup">Синхронизация и резервное копирование</string>
-    <string name="contacts_import_title">Импортировать контакты</string>
-    <string name="contacts_import_summary">Нажмите, чтобы импортировать контакты из адресной книги (поддерживается ISO 8601)</string>
-    <string name="export_records">Экспортировать записи (Beta)</string>
-    <string name="export_records_summary">Создать XML-файл с резервной копией</string>
-    <string name="ext_storage_error">Внешнее хранилище недоступно</string>
-    <string name="exporting_records">Экспортирование…</string>
-    <string name="backup_finished">Резервное копирование завершено, XML-файл находится в\u0020</string>
-    <string name="recover_records">Восстановить записи (Beta)</string>
-    <string name="recover_records_summary">Выберите XML-файл с резервной копией</string>
-    <string name="recover_records_error">Невозможно выполнить действие, пожалуйста, установите диспетчер файлов</string>
-    <string name="records_recovered">Записи восстановлены</string>
+    <string name="sync_and_backup">Сінхранізацыя і рэзервовае капіраванне</string>
+    <string name="contacts_import_title">Імпартаваць кантакты зараз</string>
+    <string name="contacts_import_summary">Націсніце, каб імпартаваць кантакты з прылады (падтрымліваецца ISO 8601)</string>
+    <string name="export_records">Экспарт запісаў (бэта)</string>
+    <string name="export_records_summary">Стварыць XML-файл з рэзервовай копіяй</string>
+    <string name="recover_records">Аднаўленне запісаў (бэта)</string>
+    <string name="recover_records_summary">Выберыце XML-файл з рэзервовай копіяй</string>
+    <string name="recover_records_error">Немагчыма выканаць дзеянне, усталюйце файлавы менеджар</string>
+    <string name="records_recovered">Запісы адноўлены</string>
     <!-- General -->
-    <string name="general">Общие</string>
-    <string name="night_mode">Ночной режим</string>
-    <string name="start_page">Начальная страница</string>
+    <string name="general">Агульныя</string>
+    <string name="start_page">Пачатковая старонка</string>
 
     <string-array name="start_page_entries">
-        <item>Текущий месяц</item>
-        <item>Все</item>
-        <item>Известные</item>
+        <item>Бягучы месяц</item>
+        <item>Усе</item>
+        <item>Вядомыя</item>
     </string-array>
 
-    <string name="displayed_age">Отображаемый возраст</string>
+    <string name="displayed_age">Паказваны ўзрост</string>
 
     <string-array name="displayed_age_entries">
-        <item>Текущий</item>
-        <item>Будущий</item>
+        <item>Цяперашні</item>
+        <item>У гэтым годзе</item>
+        <item>Будучы</item>
     </string-array>
 
-    <string name="displayed_age_changes">Чтобы изменения вступили в силу, необходимо перезапустить приложение</string>
-    <string name="restart_now">Перезапустить сейчас</string>
-    <string name="later">Позже</string>
-    <string name="rate_app">Оцените приложение</string>
-    <string name="share_app">Расскажите о приложении</string>
-    <string name="share_text">Забываете поздравить родных, друзей или коллег с днем рождения? WhenWasIt напомнит Вам о важном празднике!\n\n</string>
+    <string name="later">Пазней</string>
+    <string name="rate_app">Ацаніць праграму</string>
+    <string name="share_app">Падзяліцца праграмай</string>
+    <string name="share_text">Забываеце павіншаваць сваякоў, сяброў ці калег з днём нараджэння? Birdays нагадае вам пра важнае свята!\n\n</string>
     <!-- Advertising -->
-    <string name="advertising">Реклама</string>
-    <string name="about_ad_title">Почему я вижу рекламу?</string>
-    <string name="about_ad_summary">Весь доход от рекламы идет на развитие проекта и на перевод на другие языки. Вы можете отключить рекламу бесплатно</string>
-    <string name="ad_interstitial_title">Межстраничное объявление</string>
-    <string name="ad_interstitial_summary">Показ этого объявления ограничен одним разом в день. Не так часто, не правда ли?</string>
-    <string name="ad_banner">Баннер</string>
+    <string name="advertising">Рэклама</string>
+    <string name="about_ad_title">Чаму я бачу рэкламу?</string>
+    <string name="about_ad_summary">Даход ад рэкламы ідзе на развіццё праекта і пераклад на іншыя мовы. Рэкламу можна адключыць бясплатна</string>
+    <string name="ad_interstitial_title">Поўнаэкранная рэклама</string>
+    <string name="ad_interstitial_summary">Такая рэклама паказваецца не часцей за 1 раз на дзень. Не так ужо часта, праўда?</string>
+    <string name="ad_banner">Банер</string>
     <!-- About app -->
-    <string name="about_app">О приложении</string>
-    <string name="menu_github">Исходный код</string>
-    <string name="privacy_policy">Политика конфиденциальности</string>
-    <string name="software_licenses">Лицензии открытого ПО</string>
-    <string name="licenses">Лицензии</string>
+    <string name="about_app">Пра праграму</string>
+    <string name="menu_github">Зыходны код</string>
+    <string name="privacy_policy">Палітыка прыватнасці</string>
+    <string name="software_licenses">Ліцэнзіі на адкрыты код і значкі</string>
+    <string name="licenses">Ліцэнзіі</string>
 
     <!-- HelpActivity -->
-    <string name="help_header">Почему мне не приходят уведомления?</string>
-    <string name="help_description">Некоторые устройства имеют режим сбережения энергии, который блокирует работу приложения в фоновом режиме или запрещает автозапуск.\nЧтобы уведомления работали корректно, выполните несколько простых действий:\n\n1. Убедитесь, что для приложения WhenWasIt разрешены уведомления (Настройки > Приложения > WhenWasIt).\n\n2. Если у Вас установлены менеджеры задач, приложения для очистки памяти или сбережения энергии («Battery Saver», «Clean Master» или др.), которые блокируют работу в фоновом режиме, добавьте приложение WhenWasIt в их список защищенных приложений.\n\n3. Отключите режим энергосбережения или добавьте приложение в белый список. (Настройки > Батарея > Экономия заряда батареи).\nТолько для устройств, работающих на Android 6.0 (Marshmallow) или выше.</string>
-    <string name="help_whitelist">Открыть белый список</string>
-    <string name="help_whitelist_error">Только для устройств, работающих на Android 6.0 (Marshmallow) или выше</string>
-    <string name="help_delay_text">Обратите внимание, что на некоторых устройствах уведомления приходят с задержкой.</string>
-    <string name="help_settings">Открыть настройки</string>
-    <string name="huawei_header">Для владельцев Huawei</string>
-    <string name="huawei_description">Откройте настройки телефона, перейдите в «Энергосбережение», затем откройте вкладку «Защищенные приложения» и отметьте в списке v.</string>
-    <string name="samsung_header">Для владельцев Samsung</string>
-    <string name="samsung_description">Найдите приложение «Smart Manager», нажмите на батарею, затем на «Подробно». Убедитесь, что для приложения WhenWasIt отключено энергосбережение.</string>
-    <string name="xiaomi_header">Для владельцев Xiaomi</string>
-    <string name="xiaomi_description">Откройте настройки телефона, перейдите в «Батарея и производительность», затем «Экономия энергии», нажмите «Выбрать приложение», выберите «Нет ограничений» для WhenWasIt.</string>
-    <string name="show_button">Показать</string>
-    <string name="help_email_description">Если уведомления по-прежнему не приходят, пожалуйста, напишите мне на почту eblis102@gmail.com</string>
-    <string name="send_email">Отправить письмо</string>
+    <string name="help_header">Чаму не працуе напамін?</string>
+    <string name="help_description">На некаторых прыладах ёсць рэжым энергазберажэння, які можа блакаваць фонавую працу праграм або забараняць іх запуск пры ўключэнні.\nКаб напаміны працавалі правільна, выканайце некалькі простых крокаў:\n\n1. Пераканайцеся, што апавяшчэнні ўключаны для WhenWasIt (Налады &gt; Праграмы &gt; WhenWasIt).\n\n2. Калі ў вас усталяваны дыспетчары задач або аптымізатары памяці (напрыклад, «Battery Saver», «Clean Master»), якія могуць блакаваць фонавую працу, дадайце WhenWasIt у іх белы спіс.\n\n3. Выключыце рэжым энергазберажэння або дадайце WhenWasIt у белы спіс (Налады &gt; Акумулятар &gt; Аптымізацыя акумулятара).\nТолькі для прылад з Android 6.0 (Marshmallow) і навей.</string>
+    <string name="help_whitelist">Адкрыць белы спіс</string>
+    <string name="help_whitelist_error">Толькі для прылад з Android 6.0 (Marshmallow) і навей</string>
+    <string name="help_delay_text">На некаторых прыладах апавяшчэнні могуць прыходзіць з затрымкай.</string>
+    <string name="help_settings">Адкрыць налады</string>
+    <string name="huawei_header">Для ўладальнікаў Huawei</string>
+    <string name="huawei_description">Адкрыйце «Налады» прылады, перайдзіце ў «Энергазберажэнне» і адкрыйце «Абароненыя праграмы». Пераканайцеся, што гэтая функцыя ўключана для WhenWasIt.</string>
+    <string name="samsung_header">Для ўладальнікаў Samsung</string>
+    <string name="samsung_description">Адкрыйце «Smart Manager», націсніце «Акумулятар», затым «Падрабязнасці». Адключыце гэтую функцыю для WhenWasIt.</string>
+    <string name="xiaomi_header">Для ўладальнікаў Xiaomi</string>
+    <string name="xiaomi_description">Адкрыйце «Налады» прылады, перайдзіце ў «Акумулятар і прадукцыйнасць», затым «Кіраванне выкарыстаннем акумулятара», адкрыйце «Выбраць праграмы» і выберыце «Без абмежаванняў» для WhenWasIt.</string>
+    <string name="show_button">Паказаць</string>
+    <string name="help_email_description">Калі напамін усё яшчэ не працуе, напішыце мне на eblis102@gmail.com</string>
+    <string name="send_email">Адправіць ліст</string>
 
     <!-- Famous persons -->
     <!-- 1 january -->
@@ -2863,4 +2854,27 @@
     <string name="kingsley">Бен Кингсли</string>
     <string name="willis">Конни Уиллис</string>
     <string name="val_kilmer">Вэл Килмер</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Тып падзеі</string>
+    <string name="contact_category">Катэгорыя кантакту</string>
+    <string name="generic_message">Выберыце праграму, каб павіншаваць з днём нараджэння</string>
+    <string name="friends">Сябры</string>
+    <string name="family">Сям’я</string>
+    <string name="automatic_contacts_import_title">Аўтаматычны імпарт кантактаў</string>
+    <string name="contacts_import_enabled_summary">Аўтаматычна імпартаваць кантакты штодня</string>
+    <string name="add_contacts_recommendation">Кантакты можна дадаваць уручную, але лепш указваць дні нараджэння ў Google Кантактах і ўключыць аўтаматычную сінхранізацыю</string>
+    <string name="contacts_import_disabled_summary">Аўтаматычны імпарт адключаны</string>
+    <string name="record_not_found">Гэтага запісу больш няма</string>
+    <string name="backup_saved">Рэзервовая копія захавана ў %1$s</string>
+    <string name="backup_failed">Не ўдалося стварыць рэзервовую копію</string>
+    <string name="recover_failed">Не ўдалося прачытаць файл рэзервовай копіі</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Пошук</string>
+    <string name="theme">Тэма</string>
+    <string name="theme_system">Як у сістэме</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Цёмная</string>
+    <string name="privacy_choices">Налады прыватнасці</string>
 </resources>

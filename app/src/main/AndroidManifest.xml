@@ -26,26 +26,21 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
     <uses-permission android:name="oppo.permission.OPPO_COMPONENT_SAFE"/>
     <uses-permission android:name="com.huawei.permission.external_app_settings.USE_COMPONENT"/>
 
-    <queries>
-        <package android:name="com.eblis.whenwasit" />
-        <package android:name="com.eblis.whenwasit.alarm"/>
-        <intent>
-            <action android:name="com.eblis.whenwasit.alarm.AlarmHelper"/>
-        </intent>
-    </queries>
 
     <application
+        android:name=".BirdaysApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_scheme"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_main_icon"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_main_icon"
         android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
         android:theme="@style/BirdaysTheme"
         tools:ignore="GoogleAppIndexingWarning">
         <meta-data
@@ -57,18 +52,17 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_notification" />
 
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="${fabric_api_key}" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-6034779980737202~6440072426"/>
+            android:value="${admobAppId}"/>
 
         <!-- MainActivity -->
         <activity
             android:name=".activities.MainActivity"
             android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/BirdaysTheme.NoActionBar"
             android:exported="true">
             <intent-filter>
@@ -78,40 +72,11 @@
         </activity>
 
         <!-- DetailActivity -->
+        <!-- Forwards notifications and widgets from earlier versions to MainActivity -->
         <activity
             android:name=".activities.DetailActivity"
-            android:label=""
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/BirdaysTheme.NoActionBar" />
-
-        <!-- EditActivity -->
-        <activity
-            android:name=".activities.EditActivity"
-            android:label="@string/editing_label"
-            android:parentActivityName=".activities.DetailActivity"
-            android:theme="@style/BirdaysTheme"
-            android:windowSoftInputMode="stateHidden" />
-
-        <!-- SettingsActivity -->
-        <activity
-            android:name=".activities.SettingsActivity"
-            android:label="@string/action_settings"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/BirdaysTheme" />
-
-        <!-- HelpActivity-->
-        <activity
-            android:name=".activities.HelpActivity"
-            android:label="@string/help"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/BirdaysTheme" />
-
-        <!-- LicensesActivity -->
-        <activity
-            android:name=".activities.LicensesActivity"
-            android:label="@string/licenses"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/BirdaysTheme" />
+            android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay" />
 
         <!-- AdActivity -->
         <activity
@@ -122,22 +87,16 @@
         <!-- AlarmReceiver -->
         <receiver
             android:name=".alarm.AlarmReceiver"
-            android:exported="true"
-            android:enabled="true">
-            <intent-filter>
-                <action android:name="com.eblis.whenwasit.alarm.AlarmHelper"/>
-            </intent-filter>
-            <meta-data
-                android:name=".alarm.AlarmReceiver"
-                android:value=".activities.DetailActivity"
-                />
-        </receiver>
+            android:exported="false" />
 
         <!-- AlarmSetter -->
         <receiver android:name=".alarm.AlarmSetter"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
 
@@ -153,19 +112,5 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget" />
         </receiver>
-
-        <activity android:name="com.eblis.whenwasit.activities.WidgetSettingsActivity"
-            android:label="@string/app_name"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
-
-        <!-- WidgetService -->
-        <service
-            android:name=".widget.WidgetService"
-            android:permission="android.permission.BIND_REMOTEVIEWS" />
-        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
     </application>
 </manifest>

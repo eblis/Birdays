@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Synkronisering</string>
     <string name="action_settings">Innstillinger</string>
     <string name="action_delete">Slett</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Dager siden fødsel</string>
     <string name="zodiac_sign">Stjernetegn</string>
     <string name="season_picture">Årstidbilde</string>
-    <string name="calendar">Kalender</string>
     <string name="call">Ring</string>
     <string name="chat">Chat</string>
     <string name="born_on_this_day">Født på denne dagen</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Lapp redigert</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, Samsung-enheter begrenser antallet numre og alarmer du kan registrere</string>
     <string name="channel_name">Bursdager</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Varslingstone</string>
-    <string name="ringtone_summary">Velg en tone til varslingen. Standard er tonen fra enhetsinnstillingene</string>
     <string name="silent">Ingen</string>
     <string name="help">Hjelp</string>
     <string name="tap_here">Trykk her hvis du ikke mottar varslinger</string>
@@ -143,16 +139,12 @@
     <string name="contacts_import_summary">Trykk her for å importere kontaktene fra enheten din (støtter ISO 8601)</string>
     <string name="export_records">Overfør lapper (Beta)</string>
     <string name="export_records_summary">Lag XML-filen med sikkerhetskopi</string>
-    <string name="ext_storage_error">Ekstern lagring er ikke tilgjengelig</string>
-    <string name="exporting_records">Overfører lapper…</string>
-    <string name="backup_finished">Sikkerhetskopi fullført, XML-filen er i\u0020</string>
     <string name="recover_records">Gjenopprett lapper (Beta)</string>
     <string name="recover_records_summary">Velg XML-filen med sikkerhetskopi</string>
     <string name="recover_records_error">Kunne ikke utføre handling, vennligst installér filbehandleren</string>
     <string name="records_recovered">Lapper gjenopprettet</string>
     <!-- General -->
     <string name="general">Generelt</string>
-    <string name="night_mode">Nattmodus</string>
     <string name="start_page">Startside</string>
 
     <string-array name="start_page_entries">
@@ -165,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Nåværende</item>
+        <item>I år</item>
         <item>Fremtidige</item>
     </string-array>
 
-    <string name="displayed_age_changes">Du må omstarte appen for å merke disse effektene</string>
-    <string name="restart_now">Omstart nå</string>
     <string name="later">Senere</string>
     <string name="rate_app">Vurdér appen</string>
     <string name="share_app">Del</string>
@@ -2863,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Type merkedag</string>
+    <string name="contact_category">Kontaktkategori</string>
+    <string name="generic_message">Velg app for å gratulere med dagen</string>
+    <string name="friends">Venner</string>
+    <string name="family">Familie</string>
+    <string name="automatic_contacts_import_title">Automatisk import av kontakter</string>
+    <string name="contacts_import_enabled_summary">Importer kontakter automatisk hver dag</string>
+    <string name="add_contacts_recommendation">Selv om det er mulig å legge til kontakter manuelt, anbefales det å legge inn bursdager i Google Kontakter og slå på automatisk synkronisering</string>
+    <string name="contacts_import_disabled_summary">Automatisk import er slått av</string>
+    <string name="record_not_found">Denne oppføringen finnes ikke lenger</string>
+    <string name="backup_saved">Sikkerhetskopi lagret i %1$s</string>
+    <string name="backup_failed">Sikkerhetskopiering mislyktes</string>
+    <string name="recover_failed">Kunne ikke lese sikkerhetskopifilen</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Søk</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Systemstandard</string>
+    <string name="theme_light">Lyst</string>
+    <string name="theme_dark">Mørkt</string>
+    <string name="privacy_choices">Personvernvalg</string>
 </resources>

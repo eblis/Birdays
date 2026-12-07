@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Синхронізація</string>
     <string name="action_settings">Налаштування</string>
     <string name="action_delete">Видалити</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Днів із моменту народження</string>
     <string name="zodiac_sign">Знак зодіаку</string>
     <string name="season_picture">Зображення сезону</string>
-    <string name="calendar">Календар</string>
     <string name="call">Зателефонувати</string>
     <string name="chat">Написати</string>
     <string name="born_on_this_day">У цей день народились:</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Запис відредагований</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, на пристроях Samsung встановлене обмеження на 500 відкладених сповіщень</string>
     <string name="channel_name">Дні народження</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Звук сповіщення</string>
-    <string name="ringtone_summary">Оберіть звук сповіщення. За замовчування використовується звук із налаштувань пристрою</string>
     <string name="silent">Немає</string>
     <string name="help">Допомога</string>
     <string name="tap_here">Натисніть тут, якщо вам не надходять сповіщення</string>
@@ -143,16 +139,12 @@
     <string name="contacts_import_summary">Натисніть, щоб імпортувати контакти із адресної книги (підтримується ISO 8601)</string>
     <string name="export_records">Експортувати записи (Beta)</string>
     <string name="export_records_summary">Створити XML-файл із резервною копією</string>
-    <string name="ext_storage_error">Зовнішнє сховище недоступне</string>
-    <string name="exporting_records">Експортування…</string>
-    <string name="backup_finished">Резервне копіювання завершене, XML-файл знаходиться в\u0020</string>
     <string name="recover_records">Відновити записи (Beta)</string>
     <string name="recover_records_summary">Виберіть XML-файл із резервною копією</string>
     <string name="recover_records_error">Неможливо виконати дію, будь ласка, встановіть диспетчер файлів</string>
     <string name="records_recovered">Записи відновлені</string>
     <!-- General -->
     <string name="general">Загальні</string>
-    <string name="night_mode">Нічний режим</string>
     <string name="start_page">Початкова сторінка</string>
 
     <string-array name="start_page_entries">
@@ -165,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Поточний</item>
+        <item>Цього року</item>
         <item>Майбутній</item>
     </string-array>
 
-    <string name="displayed_age_changes">Щоб зміни були застосовані, треба перезавантажити застосунок</string>
-    <string name="restart_now">Перезавантажити зараз</string>
     <string name="later">Пізніше</string>
     <string name="rate_app">Оцінить застосунок</string>
     <string name="share_app">Розкажіть про застосунок</string>
@@ -2863,4 +2854,27 @@
     <string name="kingsley">Бен Кінгслі</string>
     <string name="willis">Конні Вілліс</string>
     <string name="val_kilmer">Вел Кілмер</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Тип події</string>
+    <string name="contact_category">Категорія контакту</string>
+    <string name="generic_message">Виберіть програму, щоб привітати з днем народження</string>
+    <string name="friends">Друзі</string>
+    <string name="family">Родина</string>
+    <string name="automatic_contacts_import_title">Автоматичний імпорт контактів</string>
+    <string name="contacts_import_enabled_summary">Автоматично імпортувати контакти щодня</string>
+    <string name="add_contacts_recommendation">Контакти можна додавати вручну, але рекомендується вказувати дні народження в Google Контактах і ввімкнути автоматичну синхронізацію</string>
+    <string name="contacts_import_disabled_summary">Автоматичний імпорт вимкнено</string>
+    <string name="record_not_found">Цей запис більше не існує</string>
+    <string name="backup_saved">Резервну копію збережено в %1$s</string>
+    <string name="backup_failed">Не вдалося створити резервну копію</string>
+    <string name="recover_failed">Не вдалося прочитати файл резервної копії</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Пошук</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Як у системі</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="privacy_choices">Параметри конфіденційності</string>
 </resources>

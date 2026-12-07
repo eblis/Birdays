@@ -17,8 +17,13 @@
 -->
 
 <full-backup-content>
+    <!-- my_db plus its -wal/-shm files (Room uses write-ahead logging) -->
     <include
         domain="database"
-        path="my_db.db" />
+        path="." />
     <include domain="sharedpref" />
+    <!-- settings (DataStore) -->
+    <include
+        domain="file"
+        path="datastore/settings.preferences_pb" />
 </full-backup-content>

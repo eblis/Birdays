@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Gradle itself runs on the JDK pinned in gradle/gradle-daemon-jvm.properties
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # compileSdk 37.1 (Compose 1.13+); AGP 9 doesn't download SDK platforms by itself
+      - name: Install Android SDK platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
+
+      # Signing keys, ad ids and Firebase config are not in git; CI builds with throwaway values.
+      - name: Create placeholder build secrets
+        run: |
+          keytool -genkeypair -keystore app/ci.jks -storepass ci-password -keypass ci-password \
+            -alias ci -keyalg RSA -keysize 2048 -validity 365 -dname "CN=CI"
+          {
+            echo "KeyAlias=ci"
+            echo "KeyPassword=ci-password"
+            echo "KeyLocation=ci.jks"
+            for key in AdMobId BannerAdIdDebug BannerAdIdRelease RewardsAdIdDebug RewardsAdIdRelease \
+                       NativeAdsIdDebug NativeAdsIdRelease InterstitialAdIdDebug InterstitialAdIdRelease \
+                       RewardsInterstitialAdIdDebug RewardsInterstitialAdIdRelease; do
+              echo "$key=ci"
+            done
+          } > keystore.properties
+          cat > app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"000000000000","project_id":"ci-placeholder","storage_bucket":"ci-placeholder.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.eblis.whenwasit"}},
+           "oauth_client":[],"api_key":[{"current_key":"AIzaDummyKeyForLocalBuildsOnly000000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],
+           "configuration_version":"1"}
+          JSON
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Build debug and release APKs
+        run: ./gradlew :app:assembleDebug :app:assembleRelease
+
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          retention-days: 14

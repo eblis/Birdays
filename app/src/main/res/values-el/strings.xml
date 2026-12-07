@@ -50,7 +50,6 @@
     </string-array>
 
     <!-- Menu -->
-    <string name="action_sync">Συγχρονισμός</string>
     <string name="action_settings">Ρυθμίσεις</string>
     <string name="action_delete">Διαγράφω</string>
 
@@ -74,7 +73,6 @@
     <string name="days_since_birth">Ημέρες από τη γέννηση</string>
     <string name="zodiac_sign">Ζώδιο</string>
     <string name="season_picture">Εικόνα σεζόν</string>
-    <string name="calendar">Ημερολόγιο</string>
     <string name="call">Κλήση</string>
     <string name="chat">Κουβέντα</string>
     <string name="born_on_this_day">Γεννήθηκε αυτή τη μέρα</string>
@@ -84,7 +82,6 @@
     <string name="record_edited">Εγγραφή επεξεργασία</string>
 
     <!-- Alarm -->
-    <string name="security_exception">SecurityException, οι συσκευές Samsung περιορίζουν τον αριθμό των συναγερμών που μπορείτε να καταχωρίσετε</string>
     <string name="channel_name">Γενέθλια</string>
 
     <!-- Zodiac signs -->
@@ -133,7 +130,6 @@
     </string-array>
 
     <string name="notification_tone">Ήχος ειδοποίησης</string>
-    <string name="ringtone_summary">Επιλέξτε έναν ήχο για ειδοποίηση. Από προεπιλογή χρησιμοποιείται ο τόνος από τις ρυθμίσεις της συσκευής</string>
     <string name="silent">Κανένας</string>
     <string name="help">Βοήθεια</string>
     <string name="tap_here">Αγγίξτε εδώ αν δεν λαμβάνετε ειδοποιήσεις</string>
@@ -143,16 +139,12 @@
     <string name="contacts_import_summary">Αγγίξτε εδώ για να εισαγάγετε επαφές από τη συσκευή σας (υποστηρίζει ISO 8601)</string>
     <string name="export_records">Εξαγωγή αρχείων (Beta)</string>
     <string name="export_records_summary">Δημιουργήστε το αρχείο XML με αντίγραφο ασφαλείας</string>
-    <string name="ext_storage_error">Η εξωτερική αποθήκευση δεν είναι διαθέσιμη</string>
-    <string name="exporting_records">Εξαγωγή εγγραφών…</string>
-    <string name="backup_finished">Η δημιουργία αντιγράφων ασφαλείας ολοκληρώθηκε, αρχείο XML στο αρχείο\u0020</string>
     <string name="recover_records">Ανάκτηση αρχείων (Beta)</string>
     <string name="recover_records_summary">Επιλέξτε το αρχείο XML με αντίγραφο ασφαλείας</string>
     <string name="recover_records_error">Δεν είναι δυνατή η εκτέλεση ενέργειας, εγκαταστήστε το αρχείο διαχείρισης</string>
     <string name="records_recovered">Τα αρχεία ανακτήθηκαν</string>
     <!-- General -->
     <string name="general">Γενικός</string>
-    <string name="night_mode">Νυχτερινή λειτουργία</string>
     <string name="start_page">Αρχική σελίδα</string>
 
     <string-array name="start_page_entries">
@@ -165,11 +157,10 @@
 
     <string-array name="displayed_age_entries">
         <item>Ρεύμα</item>
+        <item>Φέτος</item>
         <item>Μελλοντικός</item>
     </string-array>
 
-    <string name="displayed_age_changes">Πρέπει να κάνετε επανεκκίνηση μιας εφαρμογής για να εφαρμοστούν αυτές οι αλλαγές</string>
-    <string name="restart_now">Επανεκκίνηση τώρα</string>
     <string name="later">Αργότερα</string>
     <string name="rate_app">Βαθμολόγησε την εφαρμογη</string>
     <string name="share_app">Μερίδιο</string>
@@ -2863,4 +2854,27 @@
     <string name="kingsley">Ben Kingsley</string>
     <string name="willis">Connie Willis</string>
     <string name="val_kilmer">Val Kilmer</string>
+
+    <!-- Added 2026-12 -->
+    <string name="anniversary_type">Τύπος επετείου</string>
+    <string name="contact_category">Κατηγορία επαφής</string>
+    <string name="generic_message">Επιλέξτε εφαρμογή για να ευχηθείτε χρόνια πολλά</string>
+    <string name="friends">Φίλοι</string>
+    <string name="family">Οικογένεια</string>
+    <string name="automatic_contacts_import_title">Αυτόματη εισαγωγή επαφών</string>
+    <string name="contacts_import_enabled_summary">Αυτόματη εισαγωγή επαφών κάθε μέρα</string>
+    <string name="add_contacts_recommendation">Αν και μπορείτε να προσθέσετε επαφές χειροκίνητα, συνιστάται να προσθέτετε τα γενέθλια στις Επαφές Google και να ενεργοποιήσετε τον αυτόματο συγχρονισμό</string>
+    <string name="contacts_import_disabled_summary">Η αυτόματη εισαγωγή είναι απενεργοποιημένη</string>
+    <string name="record_not_found">Αυτή η εγγραφή δεν υπάρχει πλέον</string>
+    <string name="backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε στο %1$s</string>
+    <string name="backup_failed">Η δημιουργία αντιγράφου ασφαλείας απέτυχε</string>
+    <string name="recover_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου αντιγράφου ασφαλείας</string>
+
+    <!-- Added 2026-12 -->
+    <string name="search">Αναζήτηση</string>
+    <string name="theme">Θέμα</string>
+    <string name="theme_system">Προεπιλογή συστήματος</string>
+    <string name="theme_light">Ανοιχτό</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="privacy_choices">Επιλογές απορρήτου</string>
 </resources>
